@@ -3,10 +3,6 @@
 
   // =========================================================================
   // 1. FULLSCREEN INTERACTIVE CYBERPUNK 2077 CANVAS ENGINE
-  //    - 3D parallax synthwave grid reacting to mouse
-  //    - Interactive neural particle constellation (Attract / Repulse / Vortex)
-  //    - Glowing neon katana mouse trail
-  //    - Click EMP shockwaves + sparks burst
   // =========================================================================
   const canvas = document.getElementById("cyber-canvas");
   const ctx = canvas.getContext("2d");
@@ -96,7 +92,6 @@
       });
     }
 
-    // Blast nearby neural particles outward
     const blastRadius = 290 * power;
     for (const p of particles) {
       const dx = p.x - x;
@@ -114,7 +109,6 @@
     const horizonY = H * 0.62 + ((mouse.y / H) - 0.5) * 44;
     const vanishX = W * 0.5 + ((mouse.x / W) - 0.5) * 140;
 
-    // Ambient neon horizon glow
     const hGlow = ctx.createRadialGradient(vanishX, horizonY, 10, vanishX, horizonY, W * 0.65);
     hGlow.addColorStop(0, "rgba(255, 0, 110, 0.22)");
     hGlow.addColorStop(0.45, "rgba(0, 240, 255, 0.08)");
@@ -122,7 +116,6 @@
     ctx.fillStyle = hGlow;
     ctx.fillRect(0, 0, W, H);
 
-    // Cursor ambient spotlight on dark space
     if (mouse.active) {
       const spot = ctx.createRadialGradient(mouse.x, mouse.y, 4, mouse.x, mouse.y, 260);
       spot.addColorStop(0, "rgba(0, 240, 255, 0.16)");
@@ -132,7 +125,6 @@
       ctx.fillRect(0, 0, W, H);
     }
 
-    // Perspective vertical lines
     ctx.save();
     ctx.beginPath();
     ctx.rect(0, horizonY, W, H - horizonY);
@@ -149,7 +141,6 @@
       ctx.stroke();
     }
 
-    // Forward-scrolling horizontal depth lines
     gridOffset = (gridOffset + 0.011) % 1;
     const rows = 14;
     for (let i = 0; i < rows; i++) {
@@ -163,7 +154,6 @@
     }
     ctx.restore();
 
-    // Horizon laser bar
     const lineGrad = ctx.createLinearGradient(0, horizonY, W, horizonY);
     lineGrad.addColorStop(0, "rgba(0, 240, 255, 0)");
     lineGrad.addColorStop(0.3, "rgba(0, 240, 255, 0.45)");
@@ -199,14 +189,12 @@
             p.vx -= (dx / dist) * factor * 0.72;
             p.vy -= (dy / dist) * factor * 0.72;
           } else if (fxMode === "vortex") {
-            // Tangential orbital swirl + gentle inward pull
             const tx = -dy / dist;
             const ty = dx / dist;
             p.vx += tx * factor * 0.68 + (dx / dist) * factor * 0.14;
             p.vy += ty * factor * 0.68 + (dy / dist) * factor * 0.14;
           }
 
-          // Glowing energy tether to cursor
           ctx.strokeStyle =
             fxMode === "repulse"
               ? `rgba(255, 0, 110, ${(factor * 0.68).toFixed(3)})`
@@ -221,24 +209,19 @@
         }
       }
 
-      // Apply velocity with soft damping
       p.x += p.vx;
       p.y += p.vy;
       p.vx *= 0.978;
       p.vy *= 0.978;
-
-      // Gentle ambient drift so space stays alive
       p.vx += Math.cos(time * 0.0005 + p.phase) * 0.012;
       p.vy += Math.sin(time * 0.0006 + p.phase) * 0.012;
 
-      // Wrap edges
       if (p.x < -20) p.x = W + 20;
       if (p.x > W + 20) p.x = -20;
       if (p.y < -20) p.y = H + 20;
       if (p.y > H + 20) p.y = -20;
     }
 
-    // Particle-to-particle neural links
     for (let i = 0; i < particles.length; i++) {
       const a = particles[i];
       for (let j = i + 1; j < particles.length; j++) {
@@ -258,7 +241,6 @@
       }
     }
 
-    // Draw particles
     for (const p of particles) {
       ctx.fillStyle = p.color;
       ctx.beginPath();
@@ -333,7 +315,6 @@
     }
   }
 
-  // Custom HUD Cursor Elements
   const cursorEl = document.getElementById("cyber-cursor");
   const cursorRing = cursorEl ? cursorEl.querySelector(".cursor-ring") : null;
   const cursorCore = cursorEl ? cursorEl.querySelector(".cursor-core") : null;
@@ -342,7 +323,6 @@
   let ry = H * 0.5;
 
   function animate(time) {
-    // Smooth cursor lerp
     mouse.x += (mouse.tx - mouse.x) * 0.35;
     mouse.y += (mouse.ty - mouse.y) * 0.35;
     rx += (mouse.tx - rx) * 0.18;
@@ -358,7 +338,6 @@
       cursorCoords.textContent = `X:${String(Math.round(mouse.tx)).padStart(4, "0")} Y:${String(Math.round(mouse.ty)).padStart(4, "0")}`;
     }
 
-    // Clear with subtle dark void
     ctx.fillStyle = "#050711";
     ctx.fillRect(0, 0, W, H);
 
@@ -396,14 +375,12 @@
     if (cursorEl) cursorEl.classList.remove("is-down");
   });
 
-  // Hover state detection for custom cursor
   document.addEventListener("mouseover", (e) => {
     if (!cursorEl) return;
     const interactive = e.target.closest("a, button, input, .tilt-card");
     cursorEl.classList.toggle("is-hover", Boolean(interactive));
   });
 
-  // Background Mode Switcher & Overdrive Button
   document.querySelectorAll(".mode-btn[data-mode]").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -425,14 +402,42 @@
   }
 
   // =========================================================================
-  // 2. TYPING EFFECT + GLITCH SCRAMBLE TITLE
+  // 2. TOAST & COPY-TO-CLIPBOARD
+  // =========================================================================
+  const toastEl = document.getElementById("cyber-toast");
+  let toastTimer = null;
+
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+  }
+
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const val = btn.dataset.copy || "";
+      try {
+        await navigator.clipboard.writeText(val);
+        showToast(`COPIED ✓ ${val}`);
+      } catch {
+        showToast(`COPY: ${val}`);
+      }
+      triggerShockwave(e.clientX, e.clientY, 1.1);
+    });
+  });
+
+  // =========================================================================
+  // 3. TYPING EFFECT + GLITCH SCRAMBLE TITLE
   // =========================================================================
   const typingTarget = document.getElementById("typing-text");
   const phrases = [
+    "杭州晟淞科技 · 「拼豆拾趣」微信小程序作者",
     "Architecting AI Agents & Quant Engines",
     "Building Computer Use & MCP Toolchains",
-    "18 y/o Full-Stack Builder // Night City Mode",
-    "Idea → Prototype → AI Automation → Ship",
+    "18 y/o AI Full-Stack Builder // Night City Mode",
   ];
   let phraseIdx = 0;
   let charIdx = 0;
@@ -446,7 +451,7 @@
       typingTarget.textContent = current.slice(0, charIdx);
       if (charIdx === current.length) {
         deleting = true;
-        setTimeout(tickTyping, 1700);
+        setTimeout(tickTyping, 1750);
         return;
       }
       setTimeout(tickTyping, 52);
@@ -485,7 +490,7 @@
   }
 
   // =========================================================================
-  // 3. 3D TILT + RADIAL GLARE ON CARDS
+  // 4. 3D TILT + RADIAL GLARE ON CARDS
   // =========================================================================
   function bindTiltCards(root = document) {
     root.querySelectorAll(".tilt-card").forEach((card) => {
@@ -496,21 +501,21 @@
         const rect = card.getBoundingClientRect();
         const px = (e.clientX - rect.left) / rect.width;
         const py = (e.clientY - rect.top) / rect.height;
-        const rotY = (px - 0.5) * 11;
-        const rotX = (0.5 - py) * 9;
-        card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-3px)`;
+        const rotY = (px - 0.5) * 10;
+        const rotX = (0.5 - py) * 8;
+        card.style.transform = `perspective(950px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-3px)`;
         card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
         card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
       });
 
       card.addEventListener("pointerleave", () => {
-        card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+        card.style.transform = "perspective(950px) rotateX(0deg) rotateY(0deg) translateY(0px)";
       });
     });
   }
 
   // =========================================================================
-  // 4. INTERACTIVE LIVE TERMINAL
+  // 5. INTERACTIVE LIVE TERMINAL
   // =========================================================================
   const termOut = document.getElementById("term-output");
   const termForm = document.getElementById("term-form");
@@ -529,19 +534,31 @@
     whoami() {
       printLine('<span class="term-key">OPERATOR</span> :: <span class="term-hl">A8-Zaurion · 左总</span>');
       printLine('<span class="term-key">CLASS   </span> :: <span class="term-val">AI 全栈开发师 / AI Full-Stack Architect</span>');
-      printLine('<span class="term-key">ORIGIN  </span> :: <span class="term-val">"a little boy, just 18 year old."</span>');
-      printLine('<span class="term-key">MISSION </span> :: <span class="term-pink">用 AI Agents、量化引擎与全栈工程把脑洞变成上线产品</span>');
+      printLine('<span class="term-key">FLAGSHIP</span> :: <span class="term-hl">「拼豆拾趣」微信小程序 × 全链路 AI 股票量化系统</span>');
+      printLine('<span class="term-key">ENTITY  </span> :: <span class="term-val">杭州晟淞科技有限公司 (shengsongkeji.cn)</span>');
+    },
+    company() {
+      printLine('<span class="term-hl">杭州晟淞科技有限公司</span> (shengsongkeji.cn)');
+      printLine('<span class="term-key">旗舰 01 </span> :: <span class="term-val">「拼豆拾趣」微信小程序（图片转图纸 / 豆格编辑 / 分享短链 / 实景投影）</span>');
+      printLine('<span class="term-key">旗舰 02 </span> :: <span class="term-val">全链路 AI 股票量化系统（52源消息面AI初筛 / StockDB五端引擎 / ETF网格 / 黄金套利）</span>');
+      printLine('<span class="term-key">备案号  </span> :: <span class="term-val">浙ICP备2026107140号-1</span>');
     },
     skills() {
       printLine('<span class="term-hl">[ AI &amp; AGENTS ]</span>  LLM Agents · MCP Protocol · Computer Use · OpenCV · Prompt');
-      printLine('<span class="term-hl">[ FULL-STACK  ]</span>  Python · JavaScript · TypeScript · Node.js · HTML5/Canvas · PowerShell');
-      printLine('<span class="term-hl">[ DATA &amp; SHIP ]</span>  Quant Systems · SQLite · WeChat MiniProgram · GitHub Actions');
+      printLine('<span class="term-hl">[ FULL-STACK  ]</span>  WeChat MiniProgram · Python · JavaScript · TypeScript · Node.js');
+      printLine('<span class="term-hl">[ QUANT &amp; OPS ]</span>  A-Share/ETF/Gold Quant · SQLite · Tencent Cloud · GitHub Actions');
     },
     projects() {
+      printLine('<span class="term-hl">★ 商业旗舰: 拼豆拾趣微信小程序</span> → https://shengsongkeji.cn');
       printLine('<span class="term-hl">01. ashare-news-system</span>   → A股短线消息面 AI 交易系统（52源→AI初筛→模拟盘→复盘）');
       printLine('<span class="term-hl">02. stockdb</span>              → 五端联动本地股票数据引擎（Browser/Excel/HTTP/Python/MCP）');
       printLine('<span class="term-hl">03. camera-mouse</span>         → 眸指：计算机视觉隔空控鼠系统');
       printLine('<span class="term-hl">04. zaurion-obsidian-skill</span> → Obsidian 第二大脑 AI Agent Skill');
+    },
+    contact() {
+      printLine('<span class="term-key">OUTLOOK </span> :: <span class="term-hl">zuozihan0816@outlook.com</span>');
+      printLine('<span class="term-key">GMAIL   </span> :: <span class="term-val">zuozihan0816@gmail.com</span>');
+      printLine('<span class="term-key">WEBSITE </span> :: <span class="term-pink">https://shengsongkeji.cn</span>');
     },
     shockwave() {
       printLine('<span class="term-pink">&gt;&gt; EMP OVERDRIVE DEPLOYED!</span>');
@@ -550,7 +567,7 @@
       setTimeout(() => triggerShockwave(W * 0.7, H * 0.62, 1.3), 300);
     },
     help() {
-      printLine('<span class="term-key">可用命令:</span> whoami · skills · projects · shockwave · clear');
+      printLine('<span class="term-key">可用命令:</span> whoami · company · skills · projects · contact · shockwave · clear');
     },
     clear() {
       if (termOut) termOut.innerHTML = "";
@@ -585,14 +602,13 @@
     });
   }
 
-  // Boot terminal welcome
-  printLine('<span class="term-hl">[BOOT]</span> CYBERDECK OS v2.077 已接入 · 背景交互引擎已激活');
+  printLine('<span class="term-hl">[BOOT]</span> CYBERDECK OS v2.077 · 杭州晟淞科技节点已上线');
   runCommand("whoami");
 
   // =========================================================================
-  // 5. PROJECT REPOSITORY ARSENAL (ALL 17 PUBLIC REPOS OF A8-ZAURION)
+  // 6. AUTO-SYNCED GITHUB REPOSITORIES (data/repos.json + fallback snapshot)
   // =========================================================================
-  const PROJECTS = [
+  const FALLBACK_REPOS = [
     {
       slug: "ashare-news-system",
       title: "A 股短线消息面 AI 交易系统",
@@ -600,6 +616,9 @@
       category: "quant",
       featured: true,
       tags: ["AI Pipeline", "HTML", "Quant"],
+      language: "HTML",
+      stars: 0,
+      updated: "2026-12-25",
     },
     {
       slug: "stockdb",
@@ -608,6 +627,9 @@
       category: "quant",
       featured: true,
       tags: ["Python", "MCP", "Database"],
+      language: "Python",
+      stars: 0,
+      updated: "2026-12-25",
     },
     {
       slug: "camera-mouse",
@@ -616,6 +638,9 @@
       category: "ai",
       featured: true,
       tags: ["Python", "OpenCV", "MIT"],
+      language: "Python",
+      stars: 0,
+      updated: "2026-12-25",
     },
     {
       slug: "zaurion-obsidian-skill",
@@ -624,6 +649,20 @@
       category: "ai",
       featured: true,
       tags: ["AI Agent", "Skill", "Obsidian"],
+      language: "Skill",
+      stars: 0,
+      updated: "2026-12-25",
+    },
+    {
+      slug: "pindou-seo-geo-promotion",
+      title: "拼豆拾趣 SEO / GEO 推广自动化工具",
+      desc: "面向「拼豆拾趣」微信小程序的搜索引擎与生成式引擎优化（SEO/GEO）素材与发布工具。",
+      category: "creative",
+      featured: false,
+      tags: ["Python", "拼豆拾趣", "SEO/GEO"],
+      language: "Python",
+      stars: 0,
+      updated: "2026-12-25",
     },
     {
       slug: "computer-use-quiz-kit",
@@ -632,6 +671,9 @@
       category: "ai",
       featured: false,
       tags: ["PowerShell", "Automation", "MIT"],
+      language: "PowerShell",
+      stars: 0,
+      updated: "2026-12-25",
     },
     {
       slug: "claude-ip-check",
@@ -640,6 +682,9 @@
       category: "ai",
       featured: false,
       tags: ["Network", "CLI"],
+      language: "Shell",
+      stars: 0,
+      updated: "2026-12-25",
     },
     {
       slug: "ocs-kit",
@@ -648,6 +693,9 @@
       category: "ai",
       featured: false,
       tags: ["JavaScript", "Tooling"],
+      language: "JavaScript",
+      stars: 0,
+      updated: "2026-12-25",
     },
     {
       slug: "etf-intraday-grid",
@@ -656,6 +704,9 @@
       category: "quant",
       featured: false,
       tags: ["Python", "ETF Grid"],
+      language: "Python",
+      stars: 0,
+      updated: "2026-12-25",
     },
     {
       slug: "gold-arbitrage-system",
@@ -664,6 +715,9 @@
       category: "quant",
       featured: false,
       tags: ["Python", "Arbitrage"],
+      language: "Python",
+      stars: 0,
+      updated: "2026-12-25",
     },
     {
       slug: "us-stock-prepost",
@@ -672,6 +726,9 @@
       category: "quant",
       featured: false,
       tags: ["Python", "US Stock"],
+      language: "Python",
+      stars: 0,
+      updated: "2026-12-25",
     },
     {
       slug: "a-share-data-updater",
@@ -680,6 +737,9 @@
       category: "quant",
       featured: false,
       tags: ["Python", "ETL"],
+      language: "Python",
+      stars: 0,
+      updated: "2026-12-25",
     },
     {
       slug: "a-share-n-pattern-research",
@@ -688,6 +748,9 @@
       category: "quant",
       featured: false,
       tags: ["Quant", "Strategy"],
+      language: "Python",
+      stars: 0,
+      updated: "2026-12-25",
     },
     {
       slug: "yeren-band-strategy",
@@ -696,6 +759,9 @@
       category: "quant",
       featured: false,
       tags: ["Quant", "Backtest"],
+      language: "Python",
+      stars: 0,
+      updated: "2026-12-25",
     },
     {
       slug: "lingjing-shanhai",
@@ -704,6 +770,9 @@
       category: "creative",
       featured: false,
       tags: ["JavaScript", "Visual", "MIT"],
+      language: "JavaScript",
+      stars: 0,
+      updated: "2026-12-25",
     },
     {
       slug: "vibe-knowledge-film",
@@ -712,14 +781,9 @@
       category: "creative",
       featured: false,
       tags: ["JavaScript", "AIGC"],
-    },
-    {
-      slug: "pindou-seo-geo-promotion",
-      title: "拼豆拾趣 SEO / GEO 推广自动化工具",
-      desc: "面向搜索引擎与生成式引擎优化（SEO/GEO）的内容发布与素材工具。",
-      category: "creative",
-      featured: false,
-      tags: ["Python", "SEO / GEO"],
+      language: "JavaScript",
+      stars: 0,
+      updated: "2026-12-25",
     },
     {
       slug: "valorant-concept-prompt",
@@ -728,39 +792,99 @@
       category: "creative",
       featured: false,
       tags: ["Prompt", "Concept Art"],
+      language: "Prompt",
+      stars: 0,
+      updated: "2026-12-25",
     },
   ];
 
-  const projectsGrid = document.getElementById("projects-grid");
+  let activeRepos = FALLBACK_REPOS.slice();
+  let currentFilter = "all";
 
-  function renderProjects(filter = "all") {
+  const projectsGrid = document.getElementById("projects-grid");
+  const filterAllBtn = document.getElementById("filter-all-btn");
+  const syncStatusText = document.getElementById("sync-status-text");
+  const kpiReposEl = document.getElementById("kpi-repos");
+  const kpiCommitsEl = document.getElementById("kpi-commits");
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderProjects(filter = currentFilter) {
+    currentFilter = filter;
     if (!projectsGrid) return;
-    const list = PROJECTS.filter((p) => {
+
+    if (filterAllBtn) {
+      filterAllBtn.textContent = `全部 (${activeRepos.length})`;
+    }
+
+    const list = activeRepos.filter((p) => {
       if (filter === "all") return true;
-      if (filter === "featured") return p.featured;
+      if (filter === "featured") return Boolean(p.featured);
       return p.category === filter;
     });
 
     projectsGrid.innerHTML = list
-      .map(
-        (p) => `
-      <a class="project-card tilt-card ${p.featured ? "is-featured" : ""}" href="https://github.com/A8-Zaurion/${p.slug}" target="_blank" rel="noopener">
+      .map((p) => {
+        const url = p.url || `https://github.com/A8-Zaurion/${encodeURIComponent(p.slug)}`;
+        const tags = (p.tags && p.tags.length ? p.tags : [p.language || "Code"]).slice(0, 3);
+        const starBadge = typeof p.stars === "number" && p.stars > 0 ? `★ ${p.stars}` : "";
+        const updatedLabel = p.updated ? p.updated.slice(0, 10) : "";
+        return `
+      <a class="project-card tilt-card ${p.featured ? "is-featured" : ""}" href="${escapeHtml(url)}" target="_blank" rel="noopener">
         <div class="card-glare"></div>
         <div class="proj-top">
-          <span class="proj-slug">${p.slug}</span>
-          <span class="proj-badge ${p.featured ? "hot" : ""}">${p.featured ? "★ FEATURED" : p.category.toUpperCase()}</span>
+          <span class="proj-slug">${escapeHtml(p.slug)}</span>
+          <span class="proj-badge ${p.featured ? "hot" : ""}">${p.featured ? "★ FEATURED" : escapeHtml((p.category || "CODE").toUpperCase())}</span>
         </div>
-        <div class="proj-title">${p.title}</div>
-        <div class="proj-desc">${p.desc}</div>
+        <div class="proj-title">${escapeHtml(p.title || p.slug)}</div>
+        <div class="proj-desc">${escapeHtml(p.desc || "GitHub 公开项目，点击查看源码与文档。")}</div>
         <div class="proj-foot">
-          <div class="proj-tags">${p.tags.map((t) => `#${t}`).join("  ")}</div>
-          <span class="proj-go">OPEN REPO ↗</span>
+          <div class="proj-tags">${tags.map((t) => `#${escapeHtml(t)}`).join("  ")}</div>
+          <div class="proj-meta-right">
+            ${starBadge ? `<span>${escapeHtml(starBadge)}</span>` : ""}
+            ${updatedLabel ? `<span>${escapeHtml(updatedLabel)}</span>` : ""}
+            <span class="proj-go">OPEN ↗</span>
+          </div>
         </div>
-      </a>`
-      )
+      </a>`;
+      })
       .join("");
 
     bindTiltCards(projectsGrid);
+  }
+
+  async function loadSyncedRepos() {
+    try {
+      const resp = await fetch(`./data/repos.json?v=${Date.now()}`, { cache: "no-store" });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const payload = await resp.json();
+      if (Array.isArray(payload.repos) && payload.repos.length > 0) {
+        activeRepos = payload.repos;
+      }
+      if (payload.stats) {
+        if (kpiReposEl && payload.stats.public_repos) {
+          kpiReposEl.textContent = `${payload.stats.public_repos}+`;
+        }
+        if (kpiCommitsEl && payload.stats.annual_commits) {
+          kpiCommitsEl.textContent = `${payload.stats.annual_commits}+`;
+        }
+      }
+      if (syncStatusText && payload.synced_at) {
+        syncStatusText.textContent = `AUTO-SYNCED: ${payload.synced_at}`;
+      }
+      renderProjects(currentFilter);
+    } catch {
+      if (syncStatusText) {
+        syncStatusText.textContent = "LOCAL SNAPSHOT · DAILY SYNC ENABLED";
+      }
+      renderProjects(currentFilter);
+    }
   }
 
   document.querySelectorAll(".filter-btn").forEach((btn) => {
@@ -777,5 +901,6 @@
   initParticles();
   renderProjects("all");
   bindTiltCards(document);
+  loadSyncedRepos();
   requestAnimationFrame(animate);
 })();

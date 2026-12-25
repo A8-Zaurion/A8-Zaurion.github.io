@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A8-ZAURION // AI 全栈开发师 · CYBERDECK 2077</title>
-  <meta name="description" content="A8-Zaurion (左总) — 18 y/o AI Full-Stack Architect. LLM Agents, Quant Systems, Computer Use & Creative Engineering." />
+  <title>A8-ZAURION // 杭州晟淞科技 · AI 全栈开发师 · CYBERDECK 2077</title>
+  <meta name="description" content="A8-Zaurion (左总) — 杭州晟淞科技有限公司创始人 · AI 全栈开发师 · 「拼豆拾趣」微信小程序作者 · 量化引擎与智能体开发者。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='12,4 52,4 60,12 60,52 52,60 12,60 4,52 4,12' fill='%23050711' stroke='%2300F0FF' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-weight='900' font-size='26' fill='%23FCEE0A'%3EA8%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -14,31 +14,36 @@
   <div class="crt-overlay" aria-hidden="true"></div>
   <div class="vignette-overlay" aria-hidden="true"></div>
 
-  <!-- Custom Cyber HUD Cursor -->
+  <!-- Custom Cyber HUD Reticle Cursor -->
   <div id="cyber-cursor" aria-hidden="true">
     <div class="cursor-ring"></div>
     <div class="cursor-core"></div>
     <div class="cursor-coords" id="cursor-coords">X:0000 Y:0000</div>
   </div>
 
+  <!-- Toast Notification -->
+  <div id="cyber-toast" class="cyber-toast" role="status" aria-live="polite"></div>
+
   <!-- Top Navigation + Interactive Background Mode Switcher -->
   <header class="hud-nav">
     <div class="hud-nav-inner">
-      <a href="#top" class="brand" data-magnetic>
+      <a href="#top" class="brand">
         <span class="brand-tag">0xA8</span>
         <span class="brand-name">A8-ZAURION</span>
         <span class="status-dot"></span>
       </a>
 
       <nav class="nav-links">
-        <a href="#terminal" data-magnetic>TERMINAL</a>
-        <a href="#arsenal" data-magnetic>ARSENAL</a>
-        <a href="#projects" data-magnetic>DEPLOYMENTS</a>
-        <a href="https://github.com/A8-Zaurion" target="_blank" rel="noopener" class="nav-gh" data-magnetic>GITHUB ↗</a>
+        <a href="#flagship">ENTERPRISE</a>
+        <a href="#terminal">TERMINAL</a>
+        <a href="#arsenal">ARSENAL</a>
+        <a href="#projects">REPOS</a>
+        <a href="#contact">CONTACT</a>
+        <a href="https://github.com/A8-Zaurion" target="_blank" rel="noopener" class="nav-gh">GITHUB ↗</a>
       </nav>
 
       <div class="mode-dock" role="group" aria-label="背景互动模式">
-        <span class="mode-label">FX MODE:</span>
+        <span class="mode-label">FX:</span>
         <button class="mode-btn active" data-mode="attract" title="鼠标吸引粒子连线">引力</button>
         <button class="mode-btn" data-mode="repulse" title="鼠标推开粒子气场">斥力</button>
         <button class="mode-btn" data-mode="vortex" title="粒子绕鼠标旋转漩涡">漩涡</button>
@@ -52,18 +57,18 @@
     <section class="hero">
       <div class="hero-kicker">
         <span class="pulse-badge"></span>
-        <span>SYS://NETRUNNER.OS</span>
+        <span>杭州晟淞科技有限公司</span>
         <span class="sep">//</span>
         <span class="cyan">NODE: A8-ZAURION</span>
         <span class="sep">//</span>
-        <span class="pink">INTERACTIVE CYBERDECK v2.077</span>
+        <span class="pink">CYBERDECK v2.077</span>
       </div>
 
       <h1 class="glitch-title" id="hero-title" data-text="A8-ZAURION">A8-ZAURION</h1>
 
       <div class="role-ribbon">
         <span class="ribbon-accent cyan-block"></span>
-        <span class="ribbon-main">AI FULL-STACK ARCHITECT // 18 Y/O BUILDER</span>
+        <span class="ribbon-main">AI FULL-STACK ARCHITECT // 「拼豆拾趣」× AI 股票量化系统作者</span>
         <span class="ribbon-accent pink-block"></span>
       </div>
 
@@ -73,50 +78,189 @@
       </p>
 
       <div class="hero-actions">
-        <a href="#projects" class="cyber-btn primary" data-magnetic>
+        <a href="#flagship" class="cyber-btn primary">
           <span class="btn-tag">01</span>
-          <span>探索王牌项目矩阵</span>
+          <span>双旗舰：拼豆拾趣 × 股票量化</span>
         </a>
-        <a href="#terminal" class="cyber-btn cyan-outline" data-magnetic>
+        <a href="#projects" class="cyber-btn cyan-outline">
           <span class="btn-tag">02</span>
-          <span>接入赛博终端</span>
+          <span>自动同步开源库</span>
         </a>
-        <a href="https://github.com/A8-Zaurion" target="_blank" rel="noopener" class="cyber-btn pink-outline" data-magnetic>
-          <span class="btn-tag">GH</span>
-          <span>访问 GitHub 主页 ↗</span>
+        <a href="#contact" class="cyber-btn pink-outline">
+          <span class="btn-tag">03</span>
+          <span>商务与技术联络</span>
         </a>
       </div>
 
       <p class="interaction-hint">
-        💡 互动提示：移动鼠标拖出霓虹光刃并牵引背景神经网络 · <strong>任意位置点击</strong>引爆赛博 EMP 冲击波 · 悬停卡片体验 3D 全息倾斜
+        移动鼠标拖出霓虹光刃并牵引背景神经网络 · <strong>任意位置点击</strong>引爆赛博 EMP 冲击波 · 悬停卡片体验 3D 全息倾斜
       </p>
 
-      <!-- Live Telemetry KPI Strip -->
+      <!-- Live Telemetry KPI Strip (Auto-synced from data/repos.json) -->
       <div class="kpi-grid">
         <div class="kpi-card tilt-card">
           <div class="card-glare"></div>
+          <div class="kpi-label">FLAGSHIP PRODUCT</div>
+          <div class="kpi-value yellow">拼豆拾趣</div>
+          <div class="kpi-sub">微信小程序 · 杭州晟淞科技</div>
+        </div>
+        <div class="kpi-card tilt-card">
+          <div class="card-glare"></div>
           <div class="kpi-label">PUBLIC REPOS</div>
-          <div class="kpi-value yellow" data-count="21">21+</div>
-          <div class="kpi-sub">开源全栈与量化项目</div>
+          <div class="kpi-value cyan" id="kpi-repos">21+</div>
+          <div class="kpi-sub">每日自动同步 GitHub</div>
         </div>
         <div class="kpi-card tilt-card">
           <div class="card-glare"></div>
           <div class="kpi-label">ANNUAL COMMITS</div>
-          <div class="kpi-value cyan" data-count="141">141+</div>
-          <div class="kpi-sub">高频迭代 · 持续上线</div>
+          <div class="kpi-value pink" id="kpi-commits">141+</div>
+          <div class="kpi-sub">高频迭代 · 持续交付</div>
         </div>
         <div class="kpi-card tilt-card">
           <div class="card-glare"></div>
-          <div class="kpi-label">CORE CLASS</div>
-          <div class="kpi-value pink">AI FULL-STACK</div>
-          <div class="kpi-sub">Agents · Quant · CV · Web</div>
-        </div>
-        <div class="kpi-card tilt-card">
-          <div class="card-glare"></div>
-          <div class="kpi-label">OPERATOR AGE</div>
+          <div class="kpi-label">OPERATOR CLASS</div>
           <div class="kpi-value green">18 Y/O</div>
-          <div class="kpi-sub">左总 · Keep Shipping</div>
+          <div class="kpi-sub">左总 · AI 全栈开发师</div>
         </div>
+      </div>
+    </section>
+
+    <!-- ENTERPRISE & DUAL FLAGSHIP SOFTWARE SECTION -->
+    <section id="flagship" class="section">
+      <div class="sec-head">
+        <div class="sec-emblem emblem-yellow">
+          <span class="ring-spin"></span>
+          <span class="emblem-core">★</span>
+        </div>
+        <div>
+          <div class="sec-code">01 // ENTERPRISE &amp; DUAL FLAGSHIP SYSTEMS</div>
+          <h2 class="sec-title">企业主体与双旗舰软件代表作</h2>
+        </div>
+        <div class="sec-meta">COMMERCIAL × QUANT AI · PRODUCTION LIVE</div>
+      </div>
+
+      <!-- Enterprise Banner Bar -->
+      <div class="enterprise-banner tilt-card">
+        <div class="card-glare"></div>
+        <div class="ent-banner-left">
+          <div class="ent-tag">ENTERPRISE ENTITY // 企业主体</div>
+          <h3 class="ent-name">杭州晟淞科技有限公司</h3>
+          <div class="ent-en">HANGZHOU SHENGSONG TECHNOLOGY CO., LTD. · 主理人：左总 (A8-Zaurion)</div>
+          <p class="ent-desc">
+            聚焦 AI 全栈消费级应用、微信小程序与智能金融量化工具研发，坚持「极速原型 → 工程化打磨 → 线上真实用户与实盘验证」。
+          </p>
+        </div>
+        <div class="ent-banner-right">
+          <div class="ent-meta-list">
+            <div class="ent-row">
+              <span class="ent-k">企业官网</span>
+              <a class="ent-v cyan" href="https://shengsongkeji.cn" target="_blank" rel="noopener">shengsongkeji.cn ↗</a>
+            </div>
+            <div class="ent-row">
+              <span class="ent-k">双代表作</span>
+              <span class="ent-v yellow">拼豆拾趣 · AI 股票量化系统</span>
+            </div>
+            <div class="ent-row">
+              <span class="ent-k">ICP 备案</span>
+              <span class="ent-v green">浙ICP备2026107140号-1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dual Flagship Cards -->
+      <div class="dual-flagship-grid">
+        <!-- Flagship 01: 拼豆拾趣微信小程序 -->
+        <article class="flagship-hero tilt-card">
+          <div class="card-glare"></div>
+          <div class="flagship-top">
+            <span class="flagship-pill">FLAGSHIP 01 // 商业微信小程序</span>
+            <span class="flagship-live"><span class="status-dot"></span> 微信已上线</span>
+          </div>
+          <h3 class="flagship-name">「拼豆拾趣」微信小程序</h3>
+          <p class="flagship-lead">
+            面向拼豆创作者的一站式智能图纸与辅助制作平台：从图片导入转图、精准豆色号映射、手机端逐格编辑，到短链分享与实景投影摆豆，全链路独立设计研发。
+          </p>
+
+          <div class="flagship-features">
+            <div class="feat-box">
+              <div class="feat-k">01 · 智能转图与色号映射</div>
+              <div class="feat-v">导入图片自定义尺寸，精准生成像素图纸与拼豆色号清单。</div>
+            </div>
+            <div class="feat-box">
+              <div class="feat-k">02 · 移动端豆格工作台</div>
+              <div class="feat-v">逐格修图、同色高亮定位、本机/云端双存档与进度管理。</div>
+            </div>
+            <div class="feat-box">
+              <div class="feat-k">03 · 灵感导入与分享短链</div>
+              <div class="feat-v">支持小红书/抖音灵感导入与图纸短链一键分享领取。</div>
+            </div>
+            <div class="feat-box">
+              <div class="feat-k">04 · 实景投影辅助摆豆</div>
+              <div class="feat-v">配套实景投影与腾讯云后端服务，打通线上图纸到线下创作。</div>
+            </div>
+          </div>
+
+          <div class="flagship-actions">
+            <a href="https://shengsongkeji.cn" target="_blank" rel="noopener" class="cyber-btn primary">
+              <span class="btn-tag">WEB</span>
+              <span>访问官网 shengsongkeji.cn ↗</span>
+            </a>
+            <a href="https://github.com/A8-Zaurion/pindou-seo-geo-promotion" target="_blank" rel="noopener" class="cyber-btn cyan-outline">
+              <span class="btn-tag">GEO</span>
+              <span>配套推广工具库 ↗</span>
+            </a>
+          </div>
+          <div class="ent-footer-tip">
+            微信下拉搜索 <strong>「拼豆拾趣」</strong> 即可直接体验小程序
+          </div>
+        </article>
+
+        <!-- Flagship 02: 全链路 AI 股票量化系统 -->
+        <article class="flagship-hero flagship-quant tilt-card">
+          <div class="card-glare"></div>
+          <div class="flagship-top">
+            <span class="flagship-pill cyan-pill">FLAGSHIP 02 // AI 量化金融引擎</span>
+            <span class="flagship-live"><span class="status-dot"></span> 开源核心模块</span>
+          </div>
+          <h3 class="flagship-name">全链路 AI 股票量化系统</h3>
+          <p class="flagship-lead">
+            横跨 A 股、日经 ETF、美股盘前盘后与黄金跨市场套利的自研量化架构：打通多源实时行情采集、本地五端数据库、AI 消息面初筛、策略回测与实盘信号监控。
+          </p>
+
+          <div class="flagship-features">
+            <div class="feat-box">
+              <div class="feat-k">01 · 52 源消息面 AI 交易</div>
+              <div class="feat-v">ashare-news-system：实时情报抓取 → AI 评分初筛 → 模拟盘 → 胜率复盘。</div>
+            </div>
+            <div class="feat-box">
+              <div class="feat-k">02 · StockDB 五端数据底座</div>
+              <div class="feat-v">自研本地股票库，同步打通 Browser / Excel / HTTP / Python / MCP。</div>
+            </div>
+            <div class="feat-box">
+              <div class="feat-k">03 · 多市场策略与网格信号</div>
+              <div class="feat-v">覆盖日经 ETF 日内 T+0 网格、黄金套利、美股盘前盘后异动监控。</div>
+            </div>
+            <div class="feat-box">
+              <div class="feat-k">04 · 战法建模与增量回测</div>
+              <div class="feat-v">配套历史数据增量同步、A 股 N 型战法与野人波段策略回测框架。</div>
+            </div>
+          </div>
+
+          <div class="flagship-actions">
+            <a href="https://github.com/A8-Zaurion/ashare-news-system" target="_blank" rel="noopener" class="cyber-btn cyan-outline">
+              <span class="btn-tag">AI</span>
+              <span>消息面交易系统 ↗</span>
+            </a>
+            <a href="https://github.com/A8-Zaurion/stockdb" target="_blank" rel="noopener" class="cyber-btn pink-outline">
+              <span class="btn-tag">DB</span>
+              <span>StockDB 数据底座 ↗</span>
+            </a>
+          </div>
+          <div class="ent-footer-tip quant-tip">
+            涵盖 <strong>8+ 开源量化子系统</strong>，支持点击下方筛选「量化金融」查看全部源码
+          </div>
+        </article>
       </div>
     </section>
 
@@ -128,10 +272,10 @@
           <span class="emblem-core">&gt;_</span>
         </div>
         <div>
-          <div class="sec-code">01 // NEURAL TERMINAL</div>
+          <div class="sec-code">02 // NEURAL TERMINAL</div>
           <h2 class="sec-title">交互式黑客档案终端</h2>
         </div>
-        <div class="sec-meta">试着点下方指令或在终端输入 help</div>
+        <div class="sec-meta">点击下方指令或直接输入 help 回车</div>
       </div>
 
       <div class="terminal-shell tilt-card">
@@ -148,10 +292,11 @@
 
         <div class="term-quickbar">
           <button class="cmd-chip" data-cmd="whoami">whoami</button>
+          <button class="cmd-chip" data-cmd="company">company</button>
           <button class="cmd-chip" data-cmd="skills">skills</button>
           <button class="cmd-chip" data-cmd="projects">projects</button>
+          <button class="cmd-chip" data-cmd="contact">contact</button>
           <button class="cmd-chip" data-cmd="shockwave">shockwave</button>
-          <button class="cmd-chip" data-cmd="help">help</button>
           <button class="cmd-chip" data-cmd="clear">clear</button>
         </div>
 
@@ -159,7 +304,7 @@
 
         <form class="term-input-row" id="term-form" autocomplete="off">
           <span class="prompt">zaurion@nightcity:~$</span>
-          <input id="term-input" type="text" placeholder="输入 whoami / skills / projects / shockwave / help 后回车..." aria-label="终端命令输入" />
+          <input id="term-input" type="text" placeholder="输入 whoami / company / skills / projects / contact / shockwave 后回车..." aria-label="终端命令输入" />
         </form>
       </div>
     </section>
@@ -172,10 +317,10 @@
           <span class="emblem-core">⚡</span>
         </div>
         <div>
-          <div class="sec-code">02 // CYBER ARSENAL</div>
+          <div class="sec-code">03 // CYBER ARSENAL</div>
           <h2 class="sec-title">核心装备与全栈武器库</h2>
         </div>
-        <div class="sec-meta">AI · FULL-STACK · QUANT · CV</div>
+        <div class="sec-meta">AI · FULL-STACK · QUANT · MINIPROGRAM</div>
       </div>
 
       <div class="arsenal-grid">
@@ -223,26 +368,26 @@
           <div class="card-glare"></div>
           <div class="arsenal-head">
             <span class="tag-pill pink">MODULE 03</span>
-            <h3>全栈工程与创意交互实验室</h3>
+            <h3>商业全栈与小程序产品工程</h3>
           </div>
-          <p class="arsenal-desc">从微信小程序、Web 视觉交互到 GitHub Actions 全自动流水线，想法秒变可运行产品。</p>
+          <p class="arsenal-desc">微信小程序前端、Python 云端服务、Caddy/腾讯云独立部署与 GitHub Actions 自动化交付。</p>
           <div class="chip-wrap">
-            <span>JavaScript</span>
-            <span>TypeScript</span>
-            <span>Node.js</span>
-            <span>HTML5 / Canvas</span>
-            <span>PowerShell</span>
             <span>WeChat MiniProgram</span>
+            <span>JavaScript / TS</span>
+            <span>Node.js</span>
+            <span>Python Backend</span>
+            <span>HTML5 / Canvas</span>
+            <span>Tencent Cloud</span>
             <span>GitHub Actions</span>
           </div>
           <div class="power-track">
-            <div class="power-fill pink-fill" style="--w: 91%"></div>
+            <div class="power-fill pink-fill" style="--w: 93%"></div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- FEATURED + ALL PROJECTS SECTION -->
+    <!-- AUTO-SYNCED GITHUB REPOSITORIES SECTION -->
     <section id="projects" class="section">
       <div class="sec-head">
         <div class="sec-emblem emblem-pink">
@@ -250,30 +395,88 @@
           <span class="emblem-core">◎</span>
         </div>
         <div>
-          <div class="sec-code">03 // FEATURED DEPLOYMENTS</div>
-          <h2 class="sec-title">王牌项目与开源武器库</h2>
+          <div class="sec-code">04 // AUTO-SYNCED OPEN SOURCE MATRIX</div>
+          <h2 class="sec-title">开源武器库（自动同步 GitHub）</h2>
+        </div>
+        <div class="sync-pill" id="sync-status">
+          <span class="status-dot"></span>
+          <span id="sync-status-text">SYNCED · AUTO-UPDATE READY</span>
         </div>
         <div class="filter-bar" role="tablist" aria-label="项目分类筛选">
-          <button class="filter-btn active" data-filter="all">全部 (17)</button>
-          <button class="filter-btn" data-filter="featured">王牌精选 (4)</button>
+          <button class="filter-btn active" data-filter="all" id="filter-all-btn">全部</button>
+          <button class="filter-btn" data-filter="featured">王牌精选</button>
           <button class="filter-btn" data-filter="ai">AI &amp; 自动化</button>
           <button class="filter-btn" data-filter="quant">量化金融</button>
-          <button class="filter-btn" data-filter="creative">创意视觉</button>
+          <button class="filter-btn" data-filter="creative">创意 &amp; 产品</button>
         </div>
       </div>
 
       <div class="projects-grid" id="projects-grid"></div>
     </section>
+
+    <!-- DIRECT CONTACT & BUSINESS UPLINK -->
+    <section id="contact" class="section">
+      <div class="sec-head">
+        <div class="sec-emblem emblem-green">
+          <span class="ring-spin"></span>
+          <span class="emblem-core">@</span>
+        </div>
+        <div>
+          <div class="sec-code">05 // DIRECT UPLINK</div>
+          <h2 class="sec-title">商务合作与技术联络</h2>
+        </div>
+        <div class="sec-meta">点击邮箱卡片可直接复制或发信</div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card tilt-card">
+          <div class="card-glare"></div>
+          <div class="contact-label">PRIMARY EMAIL // OUTLOOK</div>
+          <div class="contact-value yellow">zuozihan0816@outlook.com</div>
+          <div class="contact-sub">商业合作 · 产品咨询 · 拼豆拾趣与软件定制</div>
+          <div class="contact-actions">
+            <button class="mini-btn copy-btn" data-copy="zuozihan0816@outlook.com">复制邮箱</button>
+            <a class="mini-btn link-btn" href="mailto:zuozihan0816@outlook.com">直接发信 ↗</a>
+          </div>
+        </div>
+
+        <div class="contact-card tilt-card">
+          <div class="card-glare"></div>
+          <div class="contact-label">GLOBAL EMAIL // GMAIL</div>
+          <div class="contact-value cyan">zuozihan0816@gmail.com</div>
+          <div class="contact-sub">开源协作 · AI 全栈技术交流 · 量化与工具探讨</div>
+          <div class="contact-actions">
+            <button class="mini-btn copy-btn" data-copy="zuozihan0816@gmail.com">复制邮箱</button>
+            <a class="mini-btn link-btn" href="mailto:zuozihan0816@gmail.com">直接发信 ↗</a>
+          </div>
+        </div>
+
+        <div class="contact-card tilt-card">
+          <div class="card-glare"></div>
+          <div class="contact-label">OFFICIAL DOMAIN // ENTERPRISE</div>
+          <div class="contact-value pink">shengsongkeji.cn</div>
+          <div class="contact-sub">杭州晟淞科技有限公司 · 拼豆拾趣官方域名</div>
+          <div class="contact-actions">
+            <button class="mini-btn copy-btn" data-copy="https://shengsongkeji.cn">复制网址</button>
+            <a class="mini-btn link-btn" href="https://shengsongkeji.cn" target="_blank" rel="noopener">打开官网 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="cyber-footer">
     <div class="footer-inner">
-      <div class="footer-signal">// END OF TRANSMISSION · A8-ZAURION //</div>
-      <div class="footer-sub">AI FULL-STACK ARCHITECT · QUANT &amp; AUTOMATION · BUILT WITH PURE CANVAS &amp; NEON</div>
+      <div class="footer-signal">// END OF TRANSMISSION · A8-ZAURION × 杭州晟淞科技有限公司 //</div>
+      <div class="footer-sub">AI FULL-STACK ARCHITECT · 「拼豆拾趣」微信小程序作者 · QUANT &amp; AUTOMATION</div>
       <div class="footer-links">
+        <a href="https://shengsongkeji.cn" target="_blank" rel="noopener">shengsongkeji.cn</a>
+        <span>·</span>
         <a href="https://github.com/A8-Zaurion" target="_blank" rel="noopener">GitHub Profile</a>
         <span>·</span>
-        <a href="https://github.com/A8-Zaurion?tab=repositories" target="_blank" rel="noopener">All Repositories</a>
+        <a href="mailto:zuozihan0816@outlook.com">Outlook</a>
+        <span>·</span>
+        <a href="mailto:zuozihan0816@gmail.com">Gmail</a>
         <span>·</span>
         <a href="#top">Back To Top ↑</a>
       </div>

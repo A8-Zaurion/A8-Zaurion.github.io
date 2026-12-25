@@ -1,0 +1,322 @@
+{
+  "synced_at": "2026-12-25 UTC",
+  "stats": {
+    "public_repos": 22,
+    "annual_commits": 141,
+    "total_stars": 0
+  },
+  "repos": [
+    {
+      "slug": "ashare-news-system",
+      "title": "A 股短线消息面 AI 交易系统",
+      "desc": "52 源实时情报采集 → AI 智能初筛 → 模拟盘推演 → 胜率复盘闭环。",
+      "category": "quant",
+      "featured": true,
+      "tags": [
+        "AI Pipeline",
+        "Quant",
+        "HTML"
+      ],
+      "language": "AI Pipeline",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2026-12-25",
+      "url": "https://github.com/A8-Zaurion/ashare-news-system"
+    },
+    {
+      "slug": "stockdb",
+      "title": "五端联动本地股票数据引擎",
+      "desc": "本地股票数据库与同步工具，支持 Browser / Excel / HTTP / Python / MCP 五种调用方式。",
+      "category": "quant",
+      "featured": true,
+      "tags": [
+        "Python",
+        "MCP",
+        "Database"
+      ],
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2026-12-25",
+      "url": "https://github.com/A8-Zaurion/stockdb"
+    },
+    {
+      "slug": "camera-mouse",
+      "title": "眸指 · 计算机视觉隔空控鼠系统",
+      "desc": "基于摄像头实时视觉识别，把眼神与手部动作转化为零接触桌面鼠标操控。",
+      "category": "ai",
+      "featured": true,
+      "tags": [
+        "Python",
+        "OpenCV",
+        "MIT"
+      ],
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2026-12-25",
+      "url": "https://github.com/A8-Zaurion/camera-mouse"
+    },
+    {
+      "slug": "zaurion-obsidian-skill",
+      "title": "Obsidian AI Agent 知识库自动化 Skill",
+      "desc": "让 AI 智能体直接编排、沉淀与检索个人 Obsidian 知识库，打造第二大脑流水线。",
+      "category": "ai",
+      "featured": true,
+      "tags": [
+        "AI Agent",
+        "Skill",
+        "Obsidian"
+      ],
+      "language": "AI Agent",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2026-12-25",
+      "url": "https://github.com/A8-Zaurion/zaurion-obsidian-skill"
+    },
+    {
+      "slug": "pindou-seo-geo-promotion",
+      "title": "拼豆拾趣 SEO / GEO 推广自动化工具",
+      "desc": "面向「拼豆拾趣」微信小程序的搜索引擎与生成式引擎优化（SEO/GEO）素材与发布工具。",
+      "category": "creative",
+      "featured": false,
+      "tags": [
+        "Python",
+        "拼豆拾趣",
+        "SEO/GEO"
+      ],
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2026-12-25",
+      "url": "https://github.com/A8-Zaurion/pindou-seo-geo-promotion"
+    },
+    {
+      "slug": "etf-intraday-grid",
+      "title": "日经 ETF 日内网格策略与 T+0 信号工具",
+      "desc": "ETF 日内网格交易研究、全市场 T+0 标的筛选与实盘信号辅助。",
+      "category": "quant",
+      "featured": false,
+      "tags": [
+        "Python",
+        "ETF Grid"
+      ],
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2026-12-25",
+      "url": "https://github.com/A8-Zaurion/etf-intraday-grid"
+    },
+    {
+      "slug": "gold-arbitrage-system",
+      "title": "黄金跨市场套利研究系统",
+      "desc": "面向黄金跨市场价差监控与套利机会建模的量化研究工具。",
+      "category": "quant",
+      "featured": false,
+      "tags": [
+        "Python",
+        "Arbitrage"
+      ],
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2026-12-25",
+      "url": "https://github.com/A8-Zaurion/gold-arbitrage-system"
+    },
+    {
+      "slug": "us-stock-prepost",
+      "title": "美股盘前盘后数据与异动监控",
+      "desc": "追踪美股盘前盘后实时行情变化与异动提醒脚本。",
+      "category": "quant",
+      "featured": false,
+      "tags": [
+        "Python",
+        "US Stock"
+      ],
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2026-12-25",
+      "url": "https://github.com/A8-Zaurion/us-stock-prepost"
+    },
+    {
+      "slug": "a-share-data-updater",
+      "title": "A 股历史行情数据增量同步引擎",
+      "desc": "自动化下载、清洗与增量维护本地 A 股历史日线/分钟数据。",
+      "category": "quant",
+      "featured": false,
+      "tags": [
+        "Python",
+        "ETL"
+      ],
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2026-12-25",
+      "url": "https://github.com/A8-Zaurion/a-share-data-updater"
+    },
+    {
+      "slug": "a-share-n-pattern-research",
+      "title": "A 股 N 型战法量化研究框架",
+      "desc": "针对经典 N 型价格形态的规则建模、回测与筛选实验框架。",
+      "category": "quant",
+      "featured": false,
+      "tags": [
+        "Quant",
+        "Strategy"
+      ],
+      "language": "Quant",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2026-12-25",
+      "url": "https://github.com/A8-Zaurion/a-share-n-pattern-research"
+    },
+    {
+      "slug": "yeren-band-strategy",
+      "title": "波段交易策略研究与验证",
+      "desc": "趋势波段择时信号研究与历史回测分析项目。",
+      "category": "quant",
+      "featured": false,
+      "tags": [
+        "Quant",
+        "Backtest"
+      ],
+      "language": "Quant",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2026-12-25",
+      "url": "https://github.com/A8-Zaurion/yeren-band-strategy"
+    },
+    {
+      "slug": "computer-use-quiz-kit",
+      "title": "桌面端 Computer Use 自动化工具包",
+      "desc": "面向桌面界面的 Computer Use 自动化执行与测验工具集。",
+      "category": "ai",
+      "featured": false,
+      "tags": [
+        "PowerShell",
+        "Automation",
+        "MIT"
+      ],
+      "language": "PowerShell",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2026-12-25",
+      "url": "https://github.com/A8-Zaurion/computer-use-quiz-kit"
+    },
+    {
+      "slug": "claude-ip-check",
+      "title": "AI 节点 IP 连通性与环境检测工具",
+      "desc": "快速检测 AI 服务节点 IP 质量、连通性与本地网络环境。",
+      "category": "ai",
+      "featured": false,
+      "tags": [
+        "Network",
+        "CLI"
+      ],
+      "language": "Network",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2026-12-25",
+      "url": "https://github.com/A8-Zaurion/claude-ip-check"
+    },
+    {
+      "slug": "ocs-kit",
+      "title": "OCS 快速部署与编排工具包",
+      "desc": "轻量化 OCS 自动化环境搭建与脚本工具集合。",
+      "category": "ai",
+      "featured": false,
+      "tags": [
+        "JavaScript",
+        "Tooling"
+      ],
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2026-12-25",
+      "url": "https://github.com/A8-Zaurion/ocs-kit"
+    },
+    {
+      "slug": "lingjing-shanhai",
+      "title": "灵境山海漫游 · 交互视觉体验",
+      "desc": "融合东方幻想与 Web 前端交互的视觉漫游创意项目。",
+      "category": "creative",
+      "featured": false,
+      "tags": [
+        "JavaScript",
+        "Visual",
+        "MIT"
+      ],
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2026-12-25",
+      "url": "https://github.com/A8-Zaurion/lingjing-shanhai"
+    },
+    {
+      "slug": "vibe-knowledge-film",
+      "title": "AI 知识短片工作流与视觉实验",
+      "desc": "探索 AI 驱动的知识可视化短片自动化制作管线。",
+      "category": "creative",
+      "featured": false,
+      "tags": [
+        "JavaScript",
+        "AIGC"
+      ],
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2026-12-25",
+      "url": "https://github.com/A8-Zaurion/vibe-knowledge-film"
+    },
+    {
+      "slug": "valorant-concept-prompt",
+      "title": "视觉概念生成 Prompt 体系实验",
+      "desc": "面向赛博与战术射击风格的概念视觉提示词工程实验库。",
+      "category": "creative",
+      "featured": false,
+      "tags": [
+        "Prompt",
+        "Concept Art"
+      ],
+      "language": "Prompt",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2026-12-25",
+      "url": "https://github.com/A8-Zaurion/valorant-concept-prompt"
+    },
+    {
+      "slug": "adb-qq-safe-demo",
+      "title": "ADB 自动化离线合成目录演示",
+      "desc": "使用虚构示例数据进行离线合成目录与自动化流程演示。",
+      "category": "ai",
+      "featured": false,
+      "tags": [
+        "Python",
+        "ADB",
+        "MIT"
+      ],
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2026-12-25",
+      "url": "https://github.com/A8-Zaurion/adb-qq-safe-demo"
+    },
+    {
+      "slug": "jipin-sanguozhi-control",
+      "title": "交互控制脚本实验",
+      "desc": "基于 JavaScript 的自动化交互控制实验项目。",
+      "category": "creative",
+      "featured": false,
+      "tags": [
+        "JavaScript",
+        "Control"
+      ],
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2026-12-25",
+      "url": "https://github.com/A8-Zaurion/jipin-sanguozhi-control"
+    }
+  ]
+}
