@@ -1,9 +1,9 @@
 {
-  "synced_at": "2026-12-25 UTC",
+  "synced_at": "2026-12-25 15:07 UTC",
   "stats": {
     "public_repos": 22,
     "annual_commits": 141,
-    "total_stars": 0
+    "total_stars": 23
   },
   "repos": [
     {
@@ -17,8 +17,8 @@
         "Quant",
         "HTML"
       ],
-      "language": "AI Pipeline",
-      "stars": 0,
+      "language": "HTML",
+      "stars": 2,
       "forks": 0,
       "updated": "2026-12-25",
       "url": "https://github.com/A8-Zaurion/ashare-news-system"
@@ -35,7 +35,7 @@
         "Database"
       ],
       "language": "Python",
-      "stars": 0,
+      "stars": 2,
       "forks": 0,
       "updated": "2026-12-25",
       "url": "https://github.com/A8-Zaurion/stockdb"
@@ -52,7 +52,7 @@
         "MIT"
       ],
       "language": "Python",
-      "stars": 0,
+      "stars": 2,
       "forks": 0,
       "updated": "2026-12-25",
       "url": "https://github.com/A8-Zaurion/camera-mouse"
@@ -68,8 +68,8 @@
         "Skill",
         "Obsidian"
       ],
-      "language": "AI Agent",
-      "stars": 0,
+      "language": "Code",
+      "stars": 2,
       "forks": 0,
       "updated": "2026-12-25",
       "url": "https://github.com/A8-Zaurion/zaurion-obsidian-skill"
@@ -86,7 +86,7 @@
         "SEO/GEO"
       ],
       "language": "Python",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "updated": "2026-12-25",
       "url": "https://github.com/A8-Zaurion/pindou-seo-geo-promotion"
@@ -102,7 +102,7 @@
         "ETF Grid"
       ],
       "language": "Python",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "updated": "2026-12-25",
       "url": "https://github.com/A8-Zaurion/etf-intraday-grid"
@@ -118,7 +118,7 @@
         "Arbitrage"
       ],
       "language": "Python",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "updated": "2026-12-25",
       "url": "https://github.com/A8-Zaurion/gold-arbitrage-system"
@@ -134,7 +134,7 @@
         "US Stock"
       ],
       "language": "Python",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "updated": "2026-12-25",
       "url": "https://github.com/A8-Zaurion/us-stock-prepost"
@@ -150,7 +150,7 @@
         "ETL"
       ],
       "language": "Python",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "updated": "2026-12-25",
       "url": "https://github.com/A8-Zaurion/a-share-data-updater"
@@ -165,8 +165,8 @@
         "Quant",
         "Strategy"
       ],
-      "language": "Quant",
-      "stars": 0,
+      "language": "Code",
+      "stars": 1,
       "forks": 0,
       "updated": "2026-12-25",
       "url": "https://github.com/A8-Zaurion/a-share-n-pattern-research"
@@ -181,8 +181,8 @@
         "Quant",
         "Backtest"
       ],
-      "language": "Quant",
-      "stars": 0,
+      "language": "Code",
+      "stars": 1,
       "forks": 0,
       "updated": "2026-12-25",
       "url": "https://github.com/A8-Zaurion/yeren-band-strategy"
@@ -199,7 +199,7 @@
         "MIT"
       ],
       "language": "PowerShell",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "updated": "2026-12-25",
       "url": "https://github.com/A8-Zaurion/computer-use-quiz-kit"
@@ -214,8 +214,8 @@
         "Network",
         "CLI"
       ],
-      "language": "Network",
-      "stars": 0,
+      "language": "Code",
+      "stars": 1,
       "forks": 0,
       "updated": "2026-12-25",
       "url": "https://github.com/A8-Zaurion/claude-ip-check"
@@ -231,7 +231,7 @@
         "Tooling"
       ],
       "language": "JavaScript",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "updated": "2026-12-25",
       "url": "https://github.com/A8-Zaurion/ocs-kit"
@@ -248,7 +248,7 @@
         "MIT"
       ],
       "language": "JavaScript",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "updated": "2026-12-25",
       "url": "https://github.com/A8-Zaurion/lingjing-shanhai"
@@ -264,7 +264,7 @@
         "AIGC"
       ],
       "language": "JavaScript",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "updated": "2026-12-25",
       "url": "https://github.com/A8-Zaurion/vibe-knowledge-film"
@@ -279,8 +279,8 @@
         "Prompt",
         "Concept Art"
       ],
-      "language": "Prompt",
-      "stars": 0,
+      "language": "Code",
+      "stars": 1,
       "forks": 0,
       "updated": "2026-12-25",
       "url": "https://github.com/A8-Zaurion/valorant-concept-prompt"
@@ -297,7 +297,7 @@
         "MIT"
       ],
       "language": "Python",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "updated": "2026-12-25",
       "url": "https://github.com/A8-Zaurion/adb-qq-safe-demo"
@@ -313,7 +313,7 @@
         "Control"
       ],
       "language": "JavaScript",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "updated": "2026-12-25",
       "url": "https://github.com/A8-Zaurion/jipin-sanguozhi-control"
