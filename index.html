@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A8-ZAURION // AI 全栈开发师 · CYBERDECK 2077</title>
+  <meta name="description" content="A8-Zaurion (左总) — 18 y/o AI Full-Stack Architect. LLM Agents, Quant Systems, Computer Use & Creative Engineering." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='12,4 52,4 60,12 60,52 52,60 12,60 4,52 4,12' fill='%23050711' stroke='%2300F0FF' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-weight='900' font-size='26' fill='%23FCEE0A'%3EA8%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Fullscreen Interactive Cyber Background Canvas -->
+  <canvas id="cyber-canvas" aria-hidden="true"></canvas>
+  <div class="crt-overlay" aria-hidden="true"></div>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <!-- Custom Cyber HUD Cursor -->
+  <div id="cyber-cursor" aria-hidden="true">
+    <div class="cursor-ring"></div>
+    <div class="cursor-core"></div>
+    <div class="cursor-coords" id="cursor-coords">X:0000 Y:0000</div>
+  </div>
+
+  <!-- Top Navigation + Interactive Background Mode Switcher -->
+  <header class="hud-nav">
+    <div class="hud-nav-inner">
+      <a href="#top" class="brand" data-magnetic>
+        <span class="brand-tag">0xA8</span>
+        <span class="brand-name">A8-ZAURION</span>
+        <span class="status-dot"></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#terminal" data-magnetic>TERMINAL</a>
+        <a href="#arsenal" data-magnetic>ARSENAL</a>
+        <a href="#projects" data-magnetic>DEPLOYMENTS</a>
+        <a href="https://github.com/A8-Zaurion" target="_blank" rel="noopener" class="nav-gh" data-magnetic>GITHUB ↗</a>
+      </nav>
+
+      <div class="mode-dock" role="group" aria-label="背景互动模式">
+        <span class="mode-label">FX MODE:</span>
+        <button class="mode-btn active" data-mode="attract" title="鼠标吸引粒子连线">引力</button>
+        <button class="mode-btn" data-mode="repulse" title="鼠标推开粒子气场">斥力</button>
+        <button class="mode-btn" data-mode="vortex" title="粒子绕鼠标旋转漩涡">漩涡</button>
+        <button class="mode-btn overdrive-btn" id="btn-overdrive" title="触发全屏赛博脉冲">⚡ 脉冲</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-kicker">
+        <span class="pulse-badge"></span>
+        <span>SYS://NETRUNNER.OS</span>
+        <span class="sep">//</span>
+        <span class="cyan">NODE: A8-ZAURION</span>
+        <span class="sep">//</span>
+        <span class="pink">INTERACTIVE CYBERDECK v2.077</span>
+      </div>
+
+      <h1 class="glitch-title" id="hero-title" data-text="A8-ZAURION">A8-ZAURION</h1>
+
+      <div class="role-ribbon">
+        <span class="ribbon-accent cyan-block"></span>
+        <span class="ribbon-main">AI FULL-STACK ARCHITECT // 18 Y/O BUILDER</span>
+        <span class="ribbon-accent pink-block"></span>
+      </div>
+
+      <p class="hero-tagline">
+        以代码构筑智能体，用全栈驱动未来 ·
+        <span id="typing-text" class="typing-highlight"></span><span class="typing-caret">_</span>
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="cyber-btn primary" data-magnetic>
+          <span class="btn-tag">01</span>
+          <span>探索王牌项目矩阵</span>
+        </a>
+        <a href="#terminal" class="cyber-btn cyan-outline" data-magnetic>
+          <span class="btn-tag">02</span>
+          <span>接入赛博终端</span>
+        </a>
+        <a href="https://github.com/A8-Zaurion" target="_blank" rel="noopener" class="cyber-btn pink-outline" data-magnetic>
+          <span class="btn-tag">GH</span>
+          <span>访问 GitHub 主页 ↗</span>
+        </a>
+      </div>
+
+      <p class="interaction-hint">
+        💡 互动提示：移动鼠标拖出霓虹光刃并牵引背景神经网络 · <strong>任意位置点击</strong>引爆赛博 EMP 冲击波 · 悬停卡片体验 3D 全息倾斜
+      </p>
+
+      <!-- Live Telemetry KPI Strip -->
+      <div class="kpi-grid">
+        <div class="kpi-card tilt-card">
+          <div class="card-glare"></div>
+          <div class="kpi-label">PUBLIC REPOS</div>
+          <div class="kpi-value yellow" data-count="21">21+</div>
+          <div class="kpi-sub">开源全栈与量化项目</div>
+        </div>
+        <div class="kpi-card tilt-card">
+          <div class="card-glare"></div>
+          <div class="kpi-label">ANNUAL COMMITS</div>
+          <div class="kpi-value cyan" data-count="141">141+</div>
+          <div class="kpi-sub">高频迭代 · 持续上线</div>
+        </div>
+        <div class="kpi-card tilt-card">
+          <div class="card-glare"></div>
+          <div class="kpi-label">CORE CLASS</div>
+          <div class="kpi-value pink">AI FULL-STACK</div>
+          <div class="kpi-sub">Agents · Quant · CV · Web</div>
+        </div>
+        <div class="kpi-card tilt-card">
+          <div class="card-glare"></div>
+          <div class="kpi-label">OPERATOR AGE</div>
+          <div class="kpi-value green">18 Y/O</div>
+          <div class="kpi-sub">左总 · Keep Shipping</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE TERMINAL SECTION -->
+    <section id="terminal" class="section">
+      <div class="sec-head">
+        <div class="sec-emblem emblem-green">
+          <span class="ring-spin"></span>
+          <span class="emblem-core">&gt;_</span>
+        </div>
+        <div>
+          <div class="sec-code">01 // NEURAL TERMINAL</div>
+          <h2 class="sec-title">交互式黑客档案终端</h2>
+        </div>
+        <div class="sec-meta">试着点下方指令或在终端输入 help</div>
+      </div>
+
+      <div class="terminal-shell tilt-card">
+        <div class="card-glare"></div>
+        <div class="term-bar">
+          <div class="term-dots">
+            <span class="dot-pink"></span>
+            <span class="dot-yellow"></span>
+            <span class="dot-cyan"></span>
+          </div>
+          <div class="term-title">zaurion@nightcity:~/cyberdeck — zsh</div>
+          <div class="term-status"><span class="status-dot"></span> NEURAL LINK: ONLINE</div>
+        </div>
+
+        <div class="term-quickbar">
+          <button class="cmd-chip" data-cmd="whoami">whoami</button>
+          <button class="cmd-chip" data-cmd="skills">skills</button>
+          <button class="cmd-chip" data-cmd="projects">projects</button>
+          <button class="cmd-chip" data-cmd="shockwave">shockwave</button>
+          <button class="cmd-chip" data-cmd="help">help</button>
+          <button class="cmd-chip" data-cmd="clear">clear</button>
+        </div>
+
+        <div class="term-output" id="term-output"></div>
+
+        <form class="term-input-row" id="term-form" autocomplete="off">
+          <span class="prompt">zaurion@nightcity:~$</span>
+          <input id="term-input" type="text" placeholder="输入 whoami / skills / projects / shockwave / help 后回车..." aria-label="终端命令输入" />
+        </form>
+      </div>
+    </section>
+
+    <!-- TECH ARSENAL SECTION -->
+    <section id="arsenal" class="section">
+      <div class="sec-head">
+        <div class="sec-emblem emblem-yellow">
+          <span class="ring-spin"></span>
+          <span class="emblem-core">⚡</span>
+        </div>
+        <div>
+          <div class="sec-code">02 // CYBER ARSENAL</div>
+          <h2 class="sec-title">核心装备与全栈武器库</h2>
+        </div>
+        <div class="sec-meta">AI · FULL-STACK · QUANT · CV</div>
+      </div>
+
+      <div class="arsenal-grid">
+        <article class="arsenal-card tilt-card">
+          <div class="card-glare"></div>
+          <div class="arsenal-head">
+            <span class="tag-pill cyan">MODULE 01</span>
+            <h3>AI Agents &amp; 自动化编排</h3>
+          </div>
+          <p class="arsenal-desc">构建真正能落地干活的智能体、MCP 数据桥接与桌面级 Computer Use 自动化系统。</p>
+          <div class="chip-wrap">
+            <span>LLM Agents</span>
+            <span>MCP Protocol</span>
+            <span>Computer Use</span>
+            <span>Prompt Engineering</span>
+            <span>Obsidian Skills</span>
+            <span>OpenCV / CV</span>
+          </div>
+          <div class="power-track">
+            <div class="power-fill cyan-fill" style="--w: 96%"></div>
+          </div>
+        </article>
+
+        <article class="arsenal-card tilt-card">
+          <div class="card-glare"></div>
+          <div class="arsenal-head">
+            <span class="tag-pill yellow">MODULE 02</span>
+            <h3>量化研究与金融数据引擎</h3>
+          </div>
+          <p class="arsenal-desc">多源实时情报采集、AI 消息面初筛、跨市场套利研究与五端互通本地股票数据库。</p>
+          <div class="chip-wrap">
+            <span>Python Quant</span>
+            <span>SQLite / ETL</span>
+            <span>A股消息面系统</span>
+            <span>ETF 日内网格</span>
+            <span>黄金套利</span>
+            <span>盘前盘后监控</span>
+          </div>
+          <div class="power-track">
+            <div class="power-fill yellow-fill" style="--w: 94%"></div>
+          </div>
+        </article>
+
+        <article class="arsenal-card tilt-card">
+          <div class="card-glare"></div>
+          <div class="arsenal-head">
+            <span class="tag-pill pink">MODULE 03</span>
+            <h3>全栈工程与创意交互实验室</h3>
+          </div>
+          <p class="arsenal-desc">从微信小程序、Web 视觉交互到 GitHub Actions 全自动流水线，想法秒变可运行产品。</p>
+          <div class="chip-wrap">
+            <span>JavaScript</span>
+            <span>TypeScript</span>
+            <span>Node.js</span>
+            <span>HTML5 / Canvas</span>
+            <span>PowerShell</span>
+            <span>WeChat MiniProgram</span>
+            <span>GitHub Actions</span>
+          </div>
+          <div class="power-track">
+            <div class="power-fill pink-fill" style="--w: 91%"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FEATURED + ALL PROJECTS SECTION -->
+    <section id="projects" class="section">
+      <div class="sec-head">
+        <div class="sec-emblem emblem-pink">
+          <span class="ring-spin"></span>
+          <span class="emblem-core">◎</span>
+        </div>
+        <div>
+          <div class="sec-code">03 // FEATURED DEPLOYMENTS</div>
+          <h2 class="sec-title">王牌项目与开源武器库</h2>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="项目分类筛选">
+          <button class="filter-btn active" data-filter="all">全部 (17)</button>
+          <button class="filter-btn" data-filter="featured">王牌精选 (4)</button>
+          <button class="filter-btn" data-filter="ai">AI &amp; 自动化</button>
+          <button class="filter-btn" data-filter="quant">量化金融</button>
+          <button class="filter-btn" data-filter="creative">创意视觉</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projects-grid"></div>
+    </section>
+  </main>
+
+  <footer class="cyber-footer">
+    <div class="footer-inner">
+      <div class="footer-signal">// END OF TRANSMISSION · A8-ZAURION //</div>
+      <div class="footer-sub">AI FULL-STACK ARCHITECT · QUANT &amp; AUTOMATION · BUILT WITH PURE CANVAS &amp; NEON</div>
+      <div class="footer-links">
+        <a href="https://github.com/A8-Zaurion" target="_blank" rel="noopener">GitHub Profile</a>
+        <span>·</span>
+        <a href="https://github.com/A8-Zaurion?tab=repositories" target="_blank" rel="noopener">All Repositories</a>
+        <span>·</span>
+        <a href="#top">Back To Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

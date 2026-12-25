@@ -1,0 +1,781 @@
+(() => {
+  "use strict";
+
+  // =========================================================================
+  // 1. FULLSCREEN INTERACTIVE CYBERPUNK 2077 CANVAS ENGINE
+  //    - 3D parallax synthwave grid reacting to mouse
+  //    - Interactive neural particle constellation (Attract / Repulse / Vortex)
+  //    - Glowing neon katana mouse trail
+  //    - Click EMP shockwaves + sparks burst
+  // =========================================================================
+  const canvas = document.getElementById("cyber-canvas");
+  const ctx = canvas.getContext("2d");
+
+  let W = window.innerWidth;
+  let H = window.innerHeight;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  const COLORS = ["#00F0FF", "#FCEE0A", "#FF006E", "#00FF9F", "#B565FF"];
+  let fxMode = "attract"; // "attract" | "repulse" | "vortex"
+  let gridOffset = 0;
+
+  const mouse = {
+    x: W * 0.5,
+    y: H * 0.45,
+    tx: W * 0.5,
+    ty: H * 0.45,
+    vx: 0,
+    vy: 0,
+    active: false,
+    down: false,
+  };
+
+  const particles = [];
+  const trail = [];
+  const shockwaves = [];
+  const sparks = [];
+
+  function resize() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(W * dpr);
+    canvas.height = Math.floor(H * dpr);
+    canvas.style.width = `${W}px`;
+    canvas.style.height = `${H}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function initParticles() {
+    particles.length = 0;
+    const count = Math.min(130, Math.max(70, Math.floor((W * H) / 14500)));
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.9,
+        vy: (Math.random() - 0.5) * 0.9,
+        r: Math.random() * 2.1 + 1.1,
+        color: COLORS[i % COLORS.length],
+        phase: Math.random() * Math.PI * 2,
+      });
+    }
+  }
+
+  function triggerShockwave(x, y, power = 1) {
+    shockwaves.push({
+      x,
+      y,
+      r: 8,
+      maxR: (220 + Math.random() * 110) * power,
+      alpha: 0.95,
+      color: Math.random() > 0.45 ? "#00F0FF" : "#FF006E",
+    });
+    shockwaves.push({
+      x,
+      y,
+      r: 2,
+      maxR: (140 + Math.random() * 70) * power,
+      alpha: 0.85,
+      color: "#FCEE0A",
+    });
+
+    const sparkCount = Math.floor(24 * power);
+    for (let i = 0; i < sparkCount; i++) {
+      const ang = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.35;
+      const spd = (2.8 + Math.random() * 6.5) * power;
+      sparks.push({
+        x,
+        y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        life: 1,
+        decay: 0.018 + Math.random() * 0.02,
+        size: 1.8 + Math.random() * 2.4,
+        color: COLORS[i % COLORS.length],
+      });
+    }
+
+    // Blast nearby neural particles outward
+    const blastRadius = 290 * power;
+    for (const p of particles) {
+      const dx = p.x - x;
+      const dy = p.y - y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 1 && dist < blastRadius) {
+        const force = ((1 - dist / blastRadius) * 9.5) * power;
+        p.vx += (dx / dist) * force;
+        p.vy += (dy / dist) * force;
+      }
+    }
+  }
+
+  function drawCyberGrid() {
+    const horizonY = H * 0.62 + ((mouse.y / H) - 0.5) * 44;
+    const vanishX = W * 0.5 + ((mouse.x / W) - 0.5) * 140;
+
+    // Ambient neon horizon glow
+    const hGlow = ctx.createRadialGradient(vanishX, horizonY, 10, vanishX, horizonY, W * 0.65);
+    hGlow.addColorStop(0, "rgba(255, 0, 110, 0.22)");
+    hGlow.addColorStop(0.45, "rgba(0, 240, 255, 0.08)");
+    hGlow.addColorStop(1, "rgba(5, 7, 17, 0)");
+    ctx.fillStyle = hGlow;
+    ctx.fillRect(0, 0, W, H);
+
+    // Cursor ambient spotlight on dark space
+    if (mouse.active) {
+      const spot = ctx.createRadialGradient(mouse.x, mouse.y, 4, mouse.x, mouse.y, 260);
+      spot.addColorStop(0, "rgba(0, 240, 255, 0.16)");
+      spot.addColorStop(0.5, "rgba(252, 238, 10, 0.05)");
+      spot.addColorStop(1, "rgba(5, 7, 17, 0)");
+      ctx.fillStyle = spot;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    // Perspective vertical lines
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, horizonY, W, H - horizonY);
+    ctx.clip();
+
+    const cols = 18;
+    ctx.lineWidth = 1;
+    for (let i = -cols; i <= cols; i++) {
+      const bottomX = vanishX + i * (W / 8.5);
+      ctx.strokeStyle = i % 3 === 0 ? "rgba(255, 0, 110, 0.18)" : "rgba(0, 240, 255, 0.13)";
+      ctx.beginPath();
+      ctx.moveTo(vanishX, horizonY);
+      ctx.lineTo(bottomX, H + 40);
+      ctx.stroke();
+    }
+
+    // Forward-scrolling horizontal depth lines
+    gridOffset = (gridOffset + 0.011) % 1;
+    const rows = 14;
+    for (let i = 0; i < rows; i++) {
+      const t = (i + gridOffset) / rows;
+      const y = horizonY + Math.pow(t, 2.25) * (H - horizonY + 40);
+      ctx.strokeStyle = `rgba(0, 240, 255, ${(0.05 + t * 0.24).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Horizon laser bar
+    const lineGrad = ctx.createLinearGradient(0, horizonY, W, horizonY);
+    lineGrad.addColorStop(0, "rgba(0, 240, 255, 0)");
+    lineGrad.addColorStop(0.3, "rgba(0, 240, 255, 0.45)");
+    lineGrad.addColorStop(0.5, "rgba(252, 238, 10, 0.55)");
+    lineGrad.addColorStop(0.7, "rgba(255, 0, 110, 0.45)");
+    lineGrad.addColorStop(1, "rgba(255, 0, 110, 0)");
+    ctx.strokeStyle = lineGrad;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(0, horizonY);
+    ctx.lineTo(W, horizonY);
+    ctx.stroke();
+  }
+
+  function updateAndDrawParticles(time) {
+    const interactRadius = 230;
+    const linkRadius = 128;
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+
+      if (mouse.active) {
+        const dx = mouse.x - p.x;
+        const dy = mouse.y - p.y;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist > 1 && dist < interactRadius) {
+          const factor = 1 - dist / interactRadius;
+          if (fxMode === "attract") {
+            p.vx += (dx / dist) * factor * 0.32;
+            p.vy += (dy / dist) * factor * 0.32;
+          } else if (fxMode === "repulse") {
+            p.vx -= (dx / dist) * factor * 0.72;
+            p.vy -= (dy / dist) * factor * 0.72;
+          } else if (fxMode === "vortex") {
+            // Tangential orbital swirl + gentle inward pull
+            const tx = -dy / dist;
+            const ty = dx / dist;
+            p.vx += tx * factor * 0.68 + (dx / dist) * factor * 0.14;
+            p.vy += ty * factor * 0.68 + (dy / dist) * factor * 0.14;
+          }
+
+          // Glowing energy tether to cursor
+          ctx.strokeStyle =
+            fxMode === "repulse"
+              ? `rgba(255, 0, 110, ${(factor * 0.68).toFixed(3)})`
+              : fxMode === "vortex"
+              ? `rgba(252, 238, 10, ${(factor * 0.65).toFixed(3)})`
+              : `rgba(0, 240, 255, ${(factor * 0.7).toFixed(3)})`;
+          ctx.lineWidth = 0.7 + factor * 1.4;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
+        }
+      }
+
+      // Apply velocity with soft damping
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vx *= 0.978;
+      p.vy *= 0.978;
+
+      // Gentle ambient drift so space stays alive
+      p.vx += Math.cos(time * 0.0005 + p.phase) * 0.012;
+      p.vy += Math.sin(time * 0.0006 + p.phase) * 0.012;
+
+      // Wrap edges
+      if (p.x < -20) p.x = W + 20;
+      if (p.x > W + 20) p.x = -20;
+      if (p.y < -20) p.y = H + 20;
+      if (p.y > H + 20) p.y = -20;
+    }
+
+    // Particle-to-particle neural links
+    for (let i = 0; i < particles.length; i++) {
+      const a = particles[i];
+      for (let j = i + 1; j < particles.length; j++) {
+        const b = particles[j];
+        const dx = a.x - b.x;
+        const dy = a.y - b.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < linkRadius * linkRadius) {
+          const alpha = (1 - Math.sqrt(d2) / linkRadius) * 0.26;
+          ctx.strokeStyle = `rgba(0, 240, 255, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Draw particles
+    for (const p of particles) {
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawMouseTrail() {
+    for (let i = trail.length - 1; i >= 0; i--) {
+      trail[i].life -= 0.048;
+      if (trail[i].life <= 0) trail.splice(i, 1);
+    }
+    if (trail.length < 2) return;
+
+    ctx.save();
+    ctx.lineCap = "round";
+    for (let i = 1; i < trail.length; i++) {
+      const prev = trail[i - 1];
+      const curr = trail[i];
+      const ratio = i / trail.length;
+      ctx.strokeStyle =
+        ratio > 0.65
+          ? `rgba(252, 238, 10, ${(curr.life * 0.9).toFixed(3)})`
+          : ratio > 0.3
+          ? `rgba(0, 240, 255, ${(curr.life * 0.8).toFixed(3)})`
+          : `rgba(255, 0, 110, ${(curr.life * 0.7).toFixed(3)})`;
+      ctx.lineWidth = Math.max(1, ratio * 5.2 * curr.life);
+      ctx.beginPath();
+      ctx.moveTo(prev.x, prev.y);
+      ctx.lineTo(curr.x, curr.y);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawShockwavesAndSparks() {
+    for (let i = shockwaves.length - 1; i >= 0; i--) {
+      const s = shockwaves[i];
+      s.r += (s.maxR - s.r) * 0.095 + 2.2;
+      s.alpha *= 0.935;
+      if (s.alpha < 0.02 || s.r >= s.maxR) {
+        shockwaves.splice(i, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.globalAlpha = s.alpha;
+      ctx.strokeStyle = s.color;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const sp = sparks[i];
+      sp.x += sp.vx;
+      sp.y += sp.vy;
+      sp.vx *= 0.95;
+      sp.vy *= 0.95;
+      sp.life -= sp.decay;
+      if (sp.life <= 0) {
+        sparks.splice(i, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.globalAlpha = sp.life;
+      ctx.fillStyle = sp.color;
+      ctx.fillRect(sp.x - sp.size * 0.5, sp.y - sp.size * 0.5, sp.size, sp.size);
+      ctx.restore();
+    }
+  }
+
+  // Custom HUD Cursor Elements
+  const cursorEl = document.getElementById("cyber-cursor");
+  const cursorRing = cursorEl ? cursorEl.querySelector(".cursor-ring") : null;
+  const cursorCore = cursorEl ? cursorEl.querySelector(".cursor-core") : null;
+  const cursorCoords = document.getElementById("cursor-coords");
+  let rx = W * 0.5;
+  let ry = H * 0.5;
+
+  function animate(time) {
+    // Smooth cursor lerp
+    mouse.x += (mouse.tx - mouse.x) * 0.35;
+    mouse.y += (mouse.ty - mouse.y) * 0.35;
+    rx += (mouse.tx - rx) * 0.18;
+    ry += (mouse.ty - ry) * 0.18;
+
+    if (cursorRing && cursorCore && cursorCoords && mouse.active) {
+      cursorRing.style.left = `${rx}px`;
+      cursorRing.style.top = `${ry}px`;
+      cursorCore.style.left = `${mouse.tx}px`;
+      cursorCore.style.top = `${mouse.ty}px`;
+      cursorCoords.style.left = `${rx}px`;
+      cursorCoords.style.top = `${ry}px`;
+      cursorCoords.textContent = `X:${String(Math.round(mouse.tx)).padStart(4, "0")} Y:${String(Math.round(mouse.ty)).padStart(4, "0")}`;
+    }
+
+    // Clear with subtle dark void
+    ctx.fillStyle = "#050711";
+    ctx.fillRect(0, 0, W, H);
+
+    drawCyberGrid();
+    updateAndDrawParticles(time);
+    drawMouseTrail();
+    drawShockwavesAndSparks();
+
+    requestAnimationFrame(animate);
+  }
+
+  window.addEventListener("resize", () => {
+    resize();
+    initParticles();
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    mouse.active = true;
+    mouse.vx = e.clientX - mouse.tx;
+    mouse.vy = e.clientY - mouse.ty;
+    mouse.tx = e.clientX;
+    mouse.ty = e.clientY;
+    trail.push({ x: e.clientX, y: e.clientY, life: 1 });
+    if (trail.length > 26) trail.shift();
+  });
+
+  window.addEventListener("pointerdown", (e) => {
+    mouse.down = true;
+    if (cursorEl) cursorEl.classList.add("is-down");
+    triggerShockwave(e.clientX, e.clientY, 1);
+  });
+
+  window.addEventListener("pointerup", () => {
+    mouse.down = false;
+    if (cursorEl) cursorEl.classList.remove("is-down");
+  });
+
+  // Hover state detection for custom cursor
+  document.addEventListener("mouseover", (e) => {
+    if (!cursorEl) return;
+    const interactive = e.target.closest("a, button, input, .tilt-card");
+    cursorEl.classList.toggle("is-hover", Boolean(interactive));
+  });
+
+  // Background Mode Switcher & Overdrive Button
+  document.querySelectorAll(".mode-btn[data-mode]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      fxMode = btn.dataset.mode;
+      document.querySelectorAll(".mode-btn[data-mode]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      triggerShockwave(mouse.tx, mouse.ty, 1.15);
+    });
+  });
+
+  const overdriveBtn = document.getElementById("btn-overdrive");
+  if (overdriveBtn) {
+    overdriveBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      triggerShockwave(W * 0.5, H * 0.42, 1.8);
+      setTimeout(() => triggerShockwave(W * 0.25, H * 0.55, 1.3), 130);
+      setTimeout(() => triggerShockwave(W * 0.75, H * 0.55, 1.3), 260);
+    });
+  }
+
+  // =========================================================================
+  // 2. TYPING EFFECT + GLITCH SCRAMBLE TITLE
+  // =========================================================================
+  const typingTarget = document.getElementById("typing-text");
+  const phrases = [
+    "Architecting AI Agents & Quant Engines",
+    "Building Computer Use & MCP Toolchains",
+    "18 y/o Full-Stack Builder // Night City Mode",
+    "Idea → Prototype → AI Automation → Ship",
+  ];
+  let phraseIdx = 0;
+  let charIdx = 0;
+  let deleting = false;
+
+  function tickTyping() {
+    if (!typingTarget) return;
+    const current = phrases[phraseIdx];
+    if (!deleting) {
+      charIdx++;
+      typingTarget.textContent = current.slice(0, charIdx);
+      if (charIdx === current.length) {
+        deleting = true;
+        setTimeout(tickTyping, 1700);
+        return;
+      }
+      setTimeout(tickTyping, 52);
+    } else {
+      charIdx--;
+      typingTarget.textContent = current.slice(0, charIdx);
+      if (charIdx === 0) {
+        deleting = false;
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+        setTimeout(tickTyping, 320);
+        return;
+      }
+      setTimeout(tickTyping, 28);
+    }
+  }
+  tickTyping();
+
+  const heroTitle = document.getElementById("hero-title");
+  if (heroTitle) {
+    const original = heroTitle.dataset.text || "A8-ZAURION";
+    const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*";
+    heroTitle.addEventListener("mouseenter", () => {
+      let frame = 0;
+      const timer = setInterval(() => {
+        heroTitle.textContent = original
+          .split("")
+          .map((ch, idx) => (idx < frame ? original[idx] : glyphs[Math.floor(Math.random() * glyphs.length)]))
+          .join("");
+        frame += 0.55;
+        if (frame >= original.length) {
+          heroTitle.textContent = original;
+          clearInterval(timer);
+        }
+      }, 28);
+    });
+  }
+
+  // =========================================================================
+  // 3. 3D TILT + RADIAL GLARE ON CARDS
+  // =========================================================================
+  function bindTiltCards(root = document) {
+    root.querySelectorAll(".tilt-card").forEach((card) => {
+      if (card.dataset.tiltBound) return;
+      card.dataset.tiltBound = "1";
+
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        const rotY = (px - 0.5) * 11;
+        const rotX = (0.5 - py) * 9;
+        card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-3px)`;
+        card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+        card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+      });
+
+      card.addEventListener("pointerleave", () => {
+        card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+      });
+    });
+  }
+
+  // =========================================================================
+  // 4. INTERACTIVE LIVE TERMINAL
+  // =========================================================================
+  const termOut = document.getElementById("term-output");
+  const termForm = document.getElementById("term-form");
+  const termInput = document.getElementById("term-input");
+
+  function printLine(htmlStr, cls = "") {
+    if (!termOut) return;
+    const div = document.createElement("div");
+    div.className = `term-line ${cls}`;
+    div.innerHTML = htmlStr;
+    termOut.appendChild(div);
+    termOut.scrollTop = termOut.scrollHeight;
+  }
+
+  const COMMANDS = {
+    whoami() {
+      printLine('<span class="term-key">OPERATOR</span> :: <span class="term-hl">A8-Zaurion · 左总</span>');
+      printLine('<span class="term-key">CLASS   </span> :: <span class="term-val">AI 全栈开发师 / AI Full-Stack Architect</span>');
+      printLine('<span class="term-key">ORIGIN  </span> :: <span class="term-val">"a little boy, just 18 year old."</span>');
+      printLine('<span class="term-key">MISSION </span> :: <span class="term-pink">用 AI Agents、量化引擎与全栈工程把脑洞变成上线产品</span>');
+    },
+    skills() {
+      printLine('<span class="term-hl">[ AI &amp; AGENTS ]</span>  LLM Agents · MCP Protocol · Computer Use · OpenCV · Prompt');
+      printLine('<span class="term-hl">[ FULL-STACK  ]</span>  Python · JavaScript · TypeScript · Node.js · HTML5/Canvas · PowerShell');
+      printLine('<span class="term-hl">[ DATA &amp; SHIP ]</span>  Quant Systems · SQLite · WeChat MiniProgram · GitHub Actions');
+    },
+    projects() {
+      printLine('<span class="term-hl">01. ashare-news-system</span>   → A股短线消息面 AI 交易系统（52源→AI初筛→模拟盘→复盘）');
+      printLine('<span class="term-hl">02. stockdb</span>              → 五端联动本地股票数据引擎（Browser/Excel/HTTP/Python/MCP）');
+      printLine('<span class="term-hl">03. camera-mouse</span>         → 眸指：计算机视觉隔空控鼠系统');
+      printLine('<span class="term-hl">04. zaurion-obsidian-skill</span> → Obsidian 第二大脑 AI Agent Skill');
+    },
+    shockwave() {
+      printLine('<span class="term-pink">&gt;&gt; EMP OVERDRIVE DEPLOYED!</span>');
+      triggerShockwave(W * 0.5, H * 0.5, 1.9);
+      setTimeout(() => triggerShockwave(W * 0.3, H * 0.38, 1.3), 160);
+      setTimeout(() => triggerShockwave(W * 0.7, H * 0.62, 1.3), 300);
+    },
+    help() {
+      printLine('<span class="term-key">可用命令:</span> whoami · skills · projects · shockwave · clear');
+    },
+    clear() {
+      if (termOut) termOut.innerHTML = "";
+    },
+  };
+
+  function runCommand(raw) {
+    const cmd = raw.trim().toLowerCase();
+    if (!cmd) return;
+    if (cmd !== "clear") {
+      printLine(`zaurion@nightcity:~$ ${cmd}`, "term-cmd");
+    }
+    if (COMMANDS[cmd]) {
+      COMMANDS[cmd]();
+    } else {
+      printLine(`<span class="term-pink">command not found:</span> ${cmd}（输入 <span class="term-hl">help</span> 查看可用指令）`);
+    }
+  }
+
+  document.querySelectorAll(".cmd-chip").forEach((chip) => {
+    chip.addEventListener("click", (e) => {
+      e.stopPropagation();
+      runCommand(chip.dataset.cmd);
+    });
+  });
+
+  if (termForm && termInput) {
+    termForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runCommand(termInput.value);
+      termInput.value = "";
+    });
+  }
+
+  // Boot terminal welcome
+  printLine('<span class="term-hl">[BOOT]</span> CYBERDECK OS v2.077 已接入 · 背景交互引擎已激活');
+  runCommand("whoami");
+
+  // =========================================================================
+  // 5. PROJECT REPOSITORY ARSENAL (ALL 17 PUBLIC REPOS OF A8-ZAURION)
+  // =========================================================================
+  const PROJECTS = [
+    {
+      slug: "ashare-news-system",
+      title: "A 股短线消息面 AI 交易系统",
+      desc: "52 源实时情报采集 → AI 智能初筛 → 模拟盘推演 → 胜率复盘闭环。",
+      category: "quant",
+      featured: true,
+      tags: ["AI Pipeline", "HTML", "Quant"],
+    },
+    {
+      slug: "stockdb",
+      title: "五端联动本地股票数据引擎",
+      desc: "本地股票数据库与同步工具，支持 Browser / Excel / HTTP / Python / MCP 五种调用方式。",
+      category: "quant",
+      featured: true,
+      tags: ["Python", "MCP", "Database"],
+    },
+    {
+      slug: "camera-mouse",
+      title: "眸指 · 计算机视觉隔空控鼠系统",
+      desc: "基于摄像头实时视觉识别，把眼神与手部动作转化为零接触桌面鼠标操控。",
+      category: "ai",
+      featured: true,
+      tags: ["Python", "OpenCV", "MIT"],
+    },
+    {
+      slug: "zaurion-obsidian-skill",
+      title: "Obsidian AI Agent 知识库自动化 Skill",
+      desc: "让 AI 智能体直接编排、沉淀与检索个人 Obsidian 知识库，打造第二大脑流水线。",
+      category: "ai",
+      featured: true,
+      tags: ["AI Agent", "Skill", "Obsidian"],
+    },
+    {
+      slug: "computer-use-quiz-kit",
+      title: "桌面端 Computer Use 自动化工具包",
+      desc: "面向桌面界面的 Computer Use 自动化执行与测验工具集。",
+      category: "ai",
+      featured: false,
+      tags: ["PowerShell", "Automation", "MIT"],
+    },
+    {
+      slug: "claude-ip-check",
+      title: "AI 节点 IP 连通性与环境检测工具",
+      desc: "快速检测 AI 服务节点 IP 质量、连通性与本地网络环境。",
+      category: "ai",
+      featured: false,
+      tags: ["Network", "CLI"],
+    },
+    {
+      slug: "ocs-kit",
+      title: "OCS 快速部署与编排工具包",
+      desc: "轻量化 OCS 自动化环境搭建与脚本工具集合。",
+      category: "ai",
+      featured: false,
+      tags: ["JavaScript", "Tooling"],
+    },
+    {
+      slug: "etf-intraday-grid",
+      title: "日经 ETF 日内网格策略与 T+0 信号工具",
+      desc: "ETF 日内网格交易研究、全市场 T+0 标的筛选与实盘信号辅助。",
+      category: "quant",
+      featured: false,
+      tags: ["Python", "ETF Grid"],
+    },
+    {
+      slug: "gold-arbitrage-system",
+      title: "黄金跨市场套利研究系统",
+      desc: "面向黄金跨市场价差监控与套利机会建模的量化研究工具。",
+      category: "quant",
+      featured: false,
+      tags: ["Python", "Arbitrage"],
+    },
+    {
+      slug: "us-stock-prepost",
+      title: "美股盘前盘后数据与异动监控",
+      desc: "追踪美股盘前盘后实时行情变化与异动提醒脚本。",
+      category: "quant",
+      featured: false,
+      tags: ["Python", "US Stock"],
+    },
+    {
+      slug: "a-share-data-updater",
+      title: "A 股历史行情数据增量同步引擎",
+      desc: "自动化下载、清洗与增量维护本地 A 股历史日线/分钟数据。",
+      category: "quant",
+      featured: false,
+      tags: ["Python", "ETL"],
+    },
+    {
+      slug: "a-share-n-pattern-research",
+      title: "A 股 N 型战法量化研究框架",
+      desc: "针对经典 N 型价格形态的规则建模、回测与筛选实验框架。",
+      category: "quant",
+      featured: false,
+      tags: ["Quant", "Strategy"],
+    },
+    {
+      slug: "yeren-band-strategy",
+      title: "波段交易策略研究与验证",
+      desc: "趋势波段择时信号研究与历史回测分析项目。",
+      category: "quant",
+      featured: false,
+      tags: ["Quant", "Backtest"],
+    },
+    {
+      slug: "lingjing-shanhai",
+      title: "灵境山海漫游 · 交互视觉体验",
+      desc: "融合东方幻想与 Web 前端交互的视觉漫游创意项目。",
+      category: "creative",
+      featured: false,
+      tags: ["JavaScript", "Visual", "MIT"],
+    },
+    {
+      slug: "vibe-knowledge-film",
+      title: "AI 知识短片工作流与视觉实验",
+      desc: "探索 AI 驱动的知识可视化短片自动化制作管线。",
+      category: "creative",
+      featured: false,
+      tags: ["JavaScript", "AIGC"],
+    },
+    {
+      slug: "pindou-seo-geo-promotion",
+      title: "拼豆拾趣 SEO / GEO 推广自动化工具",
+      desc: "面向搜索引擎与生成式引擎优化（SEO/GEO）的内容发布与素材工具。",
+      category: "creative",
+      featured: false,
+      tags: ["Python", "SEO / GEO"],
+    },
+    {
+      slug: "valorant-concept-prompt",
+      title: "视觉概念生成 Prompt 体系实验",
+      desc: "面向赛博与战术射击风格的概念视觉提示词工程实验库。",
+      category: "creative",
+      featured: false,
+      tags: ["Prompt", "Concept Art"],
+    },
+  ];
+
+  const projectsGrid = document.getElementById("projects-grid");
+
+  function renderProjects(filter = "all") {
+    if (!projectsGrid) return;
+    const list = PROJECTS.filter((p) => {
+      if (filter === "all") return true;
+      if (filter === "featured") return p.featured;
+      return p.category === filter;
+    });
+
+    projectsGrid.innerHTML = list
+      .map(
+        (p) => `
+      <a class="project-card tilt-card ${p.featured ? "is-featured" : ""}" href="https://github.com/A8-Zaurion/${p.slug}" target="_blank" rel="noopener">
+        <div class="card-glare"></div>
+        <div class="proj-top">
+          <span class="proj-slug">${p.slug}</span>
+          <span class="proj-badge ${p.featured ? "hot" : ""}">${p.featured ? "★ FEATURED" : p.category.toUpperCase()}</span>
+        </div>
+        <div class="proj-title">${p.title}</div>
+        <div class="proj-desc">${p.desc}</div>
+        <div class="proj-foot">
+          <div class="proj-tags">${p.tags.map((t) => `#${t}`).join("  ")}</div>
+          <span class="proj-go">OPEN REPO ↗</span>
+        </div>
+      </a>`
+      )
+      .join("");
+
+    bindTiltCards(projectsGrid);
+  }
+
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProjects(btn.dataset.filter);
+    });
+  });
+
+  // Boot everything
+  resize();
+  initParticles();
+  renderProjects("all");
+  bindTiltCards(document);
+  requestAnimationFrame(animate);
+})();
