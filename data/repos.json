@@ -1,9 +1,9 @@
 {
-  "synced_at": "2026-12-27 08:48 UTC",
+  "synced_at": "2026-12-28 09:48 UTC",
   "stats": {
     "public_repos": 22,
     "annual_commits": 142,
-    "total_stars": 23
+    "total_stars": 24
   },
   "repos": [
     {
@@ -73,6 +73,22 @@
       "forks": 0,
       "updated": "2026-12-25",
       "url": "https://github.com/A8-Zaurion/zaurion-obsidian-skill"
+    },
+    {
+      "slug": "ocs-kit",
+      "title": "OCS 快速部署与编排工具包",
+      "desc": "轻量化 OCS 自动化环境搭建与脚本工具集合。",
+      "category": "ai",
+      "featured": false,
+      "tags": [
+        "JavaScript",
+        "Tooling"
+      ],
+      "language": "JavaScript",
+      "stars": 2,
+      "forks": 0,
+      "updated": "2026-12-28",
+      "url": "https://github.com/A8-Zaurion/ocs-kit"
     },
     {
       "slug": "pindou-seo-geo-promotion",
@@ -219,22 +235,6 @@
       "forks": 0,
       "updated": "2026-12-25",
       "url": "https://github.com/A8-Zaurion/claude-ip-check"
-    },
-    {
-      "slug": "ocs-kit",
-      "title": "OCS 快速部署与编排工具包",
-      "desc": "轻量化 OCS 自动化环境搭建与脚本工具集合。",
-      "category": "ai",
-      "featured": false,
-      "tags": [
-        "JavaScript",
-        "Tooling"
-      ],
-      "language": "JavaScript",
-      "stars": 1,
-      "forks": 0,
-      "updated": "2026-12-25",
-      "url": "https://github.com/A8-Zaurion/ocs-kit"
     },
     {
       "slug": "lingjing-shanhai",
