@@ -2,6 +2,37 @@
   "use strict";
 
   // =========================================================================
+  // 0. ADAPTIVE DEVICE & INPUT CAPABILITY DETECTION (DESKTOP / MOBILE)
+  // =========================================================================
+  const coarseMedia = window.matchMedia("(hover: none), (pointer: coarse)");
+  const compactMedia = window.matchMedia("(max-width: 768px)");
+  const reducedMotionMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const device = {
+    isTouch: coarseMedia.matches,
+    isCompact: compactMedia.matches,
+    reducedMotion: reducedMotionMedia.matches,
+  };
+
+  function syncDeviceProfile() {
+    device.isTouch = coarseMedia.matches;
+    device.isCompact = compactMedia.matches;
+    device.reducedMotion = reducedMotionMedia.matches;
+    document.documentElement.dataset.device = device.isCompact ? "mobile" : "desktop";
+    document.documentElement.dataset.input = device.isTouch ? "touch" : "mouse";
+  }
+
+  syncDeviceProfile();
+
+  function watchMedia(mql, cb) {
+    if (typeof mql.addEventListener === "function") {
+      mql.addEventListener("change", cb);
+    } else if (typeof mql.addListener === "function") {
+      mql.addListener(cb);
+    }
+  }
+
+  // =========================================================================
   // 1. FULLSCREEN INTERACTIVE CYBERPUNK 2077 CANVAS ENGINE
   // =========================================================================
   const canvas = document.getElementById("cyber-canvas");
@@ -9,7 +40,9 @@
 
   let W = window.innerWidth;
   let H = window.innerHeight;
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let lastInitW = W;
+  let lastInitH = H;
+  let dpr = Math.min(window.devicePixelRatio || 1, device.isCompact ? 1.5 : 2);
 
   const COLORS = ["#00F0FF", "#FCEE0A", "#FF006E", "#00FF9F", "#B565FF"];
   let fxMode = "attract"; // "attract" | "repulse" | "vortex"
@@ -26,6 +59,14 @@
     down: false,
   };
 
+  const touchTap = {
+    active: false,
+    x: 0,
+    y: 0,
+    moved: false,
+    interactive: false,
+  };
+
   const particles = [];
   const trail = [];
   const shockwaves = [];
@@ -34,7 +75,7 @@
   function resize() {
     W = window.innerWidth;
     H = window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, device.isCompact ? 1.5 : 2);
     canvas.width = Math.floor(W * dpr);
     canvas.height = Math.floor(H * dpr);
     canvas.style.width = `${W}px`;
@@ -44,14 +85,22 @@
 
   function initParticles() {
     particles.length = 0;
-    const count = Math.min(130, Math.max(70, Math.floor((W * H) / 14500)));
+    lastInitW = W;
+    lastInitH = H;
+    const isLightMode = device.isCompact || device.isTouch;
+    const count = device.reducedMotion
+      ? 24
+      : isLightMode
+      ? Math.min(40, Math.max(26, Math.floor((W * H) / 11000)))
+      : Math.min(130, Math.max(70, Math.floor((W * H) / 14500)));
+
     for (let i = 0; i < count; i++) {
       particles.push({
         x: Math.random() * W,
         y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 0.9,
-        vy: (Math.random() - 0.5) * 0.9,
-        r: Math.random() * 2.1 + 1.1,
+        vx: (Math.random() - 0.5) * (isLightMode ? 0.65 : 0.9),
+        vy: (Math.random() - 0.5) * (isLightMode ? 0.65 : 0.9),
+        r: Math.random() * (isLightMode ? 1.8 : 2.1) + 1.0,
         color: COLORS[i % COLORS.length],
         phase: Math.random() * Math.PI * 2,
       });
@@ -59,11 +108,13 @@
   }
 
   function triggerShockwave(x, y, power = 1) {
+    if (device.reducedMotion) return;
+    const scale = device.isCompact ? 0.78 : 1;
     shockwaves.push({
       x,
       y,
       r: 8,
-      maxR: (220 + Math.random() * 110) * power,
+      maxR: (220 + Math.random() * 110) * power * scale,
       alpha: 0.95,
       color: Math.random() > 0.45 ? "#00F0FF" : "#FF006E",
     });
@@ -71,15 +122,15 @@
       x,
       y,
       r: 2,
-      maxR: (140 + Math.random() * 70) * power,
+      maxR: (140 + Math.random() * 70) * power * scale,
       alpha: 0.85,
       color: "#FCEE0A",
     });
 
-    const sparkCount = Math.floor(24 * power);
+    const sparkCount = Math.floor((device.isCompact ? 14 : 24) * power);
     for (let i = 0; i < sparkCount; i++) {
       const ang = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.35;
-      const spd = (2.8 + Math.random() * 6.5) * power;
+      const spd = (2.8 + Math.random() * 6.5) * power * scale;
       sparks.push({
         x,
         y,
@@ -92,13 +143,13 @@
       });
     }
 
-    const blastRadius = 290 * power;
+    const blastRadius = 290 * power * scale;
     for (const p of particles) {
       const dx = p.x - x;
       const dy = p.y - y;
       const dist = Math.hypot(dx, dy);
       if (dist > 1 && dist < blastRadius) {
-        const force = ((1 - dist / blastRadius) * 9.5) * power;
+        const force = ((1 - dist / blastRadius) * 9.5) * power * scale;
         p.vx += (dx / dist) * force;
         p.vy += (dy / dist) * force;
       }
@@ -169,43 +220,53 @@
   }
 
   function updateAndDrawParticles(time) {
-    const interactRadius = 230;
-    const linkRadius = 128;
+    const isLightMode = device.isCompact || device.isTouch;
+    const interactRadius = isLightMode ? 155 : 230;
+    const linkRadius = isLightMode ? 105 : 128;
+
+    // 触屏端无鼠标悬浮时，使用柔和巡游的虚拟能量节点，保持背景科技流动感
+    const useAmbientField = device.isTouch && !mouse.active && !device.reducedMotion;
+    const fieldX = useAmbientField ? W * (0.5 + Math.sin(time * 0.00045) * 0.28) : mouse.x;
+    const fieldY = useAmbientField ? H * (0.38 + Math.cos(time * 0.00035) * 0.16) : mouse.y;
+    const fieldActive = mouse.active || useAmbientField;
 
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
 
-      if (mouse.active) {
-        const dx = mouse.x - p.x;
-        const dy = mouse.y - p.y;
+      if (fieldActive) {
+        const dx = fieldX - p.x;
+        const dy = fieldY - p.y;
         const dist = Math.hypot(dx, dy);
 
         if (dist > 1 && dist < interactRadius) {
           const factor = 1 - dist / interactRadius;
+          const forceScale = useAmbientField ? 0.42 : 1;
           if (fxMode === "attract") {
-            p.vx += (dx / dist) * factor * 0.32;
-            p.vy += (dy / dist) * factor * 0.32;
+            p.vx += (dx / dist) * factor * 0.32 * forceScale;
+            p.vy += (dy / dist) * factor * 0.32 * forceScale;
           } else if (fxMode === "repulse") {
-            p.vx -= (dx / dist) * factor * 0.72;
-            p.vy -= (dy / dist) * factor * 0.72;
+            p.vx -= (dx / dist) * factor * 0.72 * forceScale;
+            p.vy -= (dy / dist) * factor * 0.72 * forceScale;
           } else if (fxMode === "vortex") {
             const tx = -dy / dist;
             const ty = dx / dist;
-            p.vx += tx * factor * 0.68 + (dx / dist) * factor * 0.14;
-            p.vy += ty * factor * 0.68 + (dy / dist) * factor * 0.14;
+            p.vx += (tx * factor * 0.68 + (dx / dist) * factor * 0.14) * forceScale;
+            p.vy += (ty * factor * 0.68 + (dy / dist) * factor * 0.14) * forceScale;
           }
 
-          ctx.strokeStyle =
-            fxMode === "repulse"
-              ? `rgba(255, 0, 110, ${(factor * 0.68).toFixed(3)})`
-              : fxMode === "vortex"
-              ? `rgba(252, 238, 10, ${(factor * 0.65).toFixed(3)})`
-              : `rgba(0, 240, 255, ${(factor * 0.7).toFixed(3)})`;
-          ctx.lineWidth = 0.7 + factor * 1.4;
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.stroke();
+          if (!useAmbientField) {
+            ctx.strokeStyle =
+              fxMode === "repulse"
+                ? `rgba(255, 0, 110, ${(factor * 0.68).toFixed(3)})`
+                : fxMode === "vortex"
+                ? `rgba(252, 238, 10, ${(factor * 0.65).toFixed(3)})`
+                : `rgba(0, 240, 255, ${(factor * 0.7).toFixed(3)})`;
+            ctx.lineWidth = 0.7 + factor * 1.4;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(fieldX, fieldY);
+            ctx.stroke();
+          }
         }
       }
 
@@ -328,7 +389,7 @@
     rx += (mouse.tx - rx) * 0.18;
     ry += (mouse.ty - ry) * 0.18;
 
-    if (cursorRing && cursorCore && cursorCoords && mouse.active) {
+    if (!device.isTouch && cursorRing && cursorCore && cursorCoords && mouse.active) {
       cursorRing.style.left = `${rx}px`;
       cursorRing.style.top = `${ry}px`;
       cursorCore.style.left = `${mouse.tx}px`;
@@ -343,19 +404,58 @@
 
     drawCyberGrid();
     updateAndDrawParticles(time);
-    drawMouseTrail();
+    if (!device.isTouch) {
+      drawMouseTrail();
+    }
     drawShockwavesAndSparks();
 
-    requestAnimationFrame(animate);
+    if (!device.reducedMotion) {
+      requestAnimationFrame(animate);
+    }
   }
 
-  window.addEventListener("resize", () => {
+  function handleViewportChange() {
+    syncDeviceProfile();
     resize();
+    // 防止手机浏览器地址栏展开/收起引起的微小高度变化反复重置粒子
+    if (Math.abs(W - lastInitW) > 40 || Math.abs(H - lastInitH) > 160) {
+      initParticles();
+    }
+    if (device.reducedMotion) {
+      animate(performance.now());
+    }
+  }
+
+  window.addEventListener("resize", handleViewportChange);
+  watchMedia(coarseMedia, () => {
+    syncDeviceProfile();
+    if (device.isTouch) {
+      mouse.active = false;
+      mouse.down = false;
+      trail.length = 0;
+    }
     initParticles();
+  });
+  watchMedia(compactMedia, handleViewportChange);
+  watchMedia(reducedMotionMedia, () => {
+    syncDeviceProfile();
+    initParticles();
+    requestAnimationFrame(animate);
   });
 
   window.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") {
+      if (touchTap.active && Math.hypot(e.clientX - touchTap.x, e.clientY - touchTap.y) > 10) {
+        touchTap.moved = true;
+      }
+      return;
+    }
+    if (device.isTouch) {
+      device.isTouch = false;
+      document.documentElement.dataset.input = "mouse";
+    }
     mouse.active = true;
+    if (cursorEl) cursorEl.classList.add("is-visible");
     mouse.vx = e.clientX - mouse.tx;
     mouse.vy = e.clientY - mouse.ty;
     mouse.tx = e.clientX;
@@ -365,39 +465,131 @@
   });
 
   window.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse") {
+      // 触屏：记录起点，抬起且未滑动且非交互控件时才放轻量脉冲，避免滚屏误触发
+      device.isTouch = true;
+      document.documentElement.dataset.input = "touch";
+      mouse.active = false;
+      mouse.down = false;
+      if (cursorEl) cursorEl.classList.remove("is-visible", "is-down", "is-hover");
+      touchTap.active = true;
+      touchTap.x = e.clientX;
+      touchTap.y = e.clientY;
+      touchTap.moved = false;
+      touchTap.interactive = Boolean(e.target.closest("a, button, input, .mobile-drawer"));
+      return;
+    }
     mouse.down = true;
     if (cursorEl) cursorEl.classList.add("is-down");
     triggerShockwave(e.clientX, e.clientY, 1);
   });
 
-  window.addEventListener("pointerup", () => {
+  window.addEventListener("pointerup", (e) => {
+    if (e.pointerType !== "mouse") {
+      if (touchTap.active && !touchTap.moved && !touchTap.interactive) {
+        triggerShockwave(e.clientX, e.clientY, 0.85);
+      }
+      touchTap.active = false;
+      mouse.down = false;
+      mouse.active = false;
+      return;
+    }
     mouse.down = false;
     if (cursorEl) cursorEl.classList.remove("is-down");
   });
 
+  window.addEventListener("pointercancel", () => {
+    touchTap.active = false;
+    mouse.down = false;
+    mouse.active = false;
+    if (cursorEl) cursorEl.classList.remove("is-down");
+  });
+
+  document.addEventListener("pointerleave", () => {
+    mouse.active = false;
+    mouse.down = false;
+    if (cursorEl) cursorEl.classList.remove("is-visible", "is-down", "is-hover");
+  });
+
   document.addEventListener("mouseover", (e) => {
-    if (!cursorEl) return;
+    if (!cursorEl || device.isTouch) return;
     const interactive = e.target.closest("a, button, input, .tilt-card");
     cursorEl.classList.toggle("is-hover", Boolean(interactive));
   });
 
+  function setFxMode(mode, originX, originY) {
+    fxMode = mode;
+    document.querySelectorAll(".mode-btn[data-mode]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.mode === mode);
+    });
+    triggerShockwave(originX, originY, 1.05);
+  }
+
   document.querySelectorAll(".mode-btn[data-mode]").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
-      fxMode = btn.dataset.mode;
-      document.querySelectorAll(".mode-btn[data-mode]").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      triggerShockwave(mouse.tx, mouse.ty, 1.15);
+      const ox = device.isTouch ? W * 0.5 : mouse.tx;
+      const oy = device.isTouch ? H * 0.36 : mouse.ty;
+      setFxMode(btn.dataset.mode, ox, oy);
+      if (device.isCompact) {
+        showToast(`FX MODE :: ${btn.textContent.trim()}`);
+      }
     });
   });
+
+  function triggerOverdrivePulse() {
+    triggerShockwave(W * 0.5, H * 0.42, 1.65);
+    setTimeout(() => triggerShockwave(W * 0.25, H * 0.55, 1.2), 130);
+    setTimeout(() => triggerShockwave(W * 0.75, H * 0.55, 1.2), 260);
+  }
 
   const overdriveBtn = document.getElementById("btn-overdrive");
   if (overdriveBtn) {
     overdriveBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      triggerShockwave(W * 0.5, H * 0.42, 1.8);
-      setTimeout(() => triggerShockwave(W * 0.25, H * 0.55, 1.3), 130);
-      setTimeout(() => triggerShockwave(W * 0.75, H * 0.55, 1.3), 260);
+      triggerOverdrivePulse();
+    });
+  }
+
+  const mobileOverdriveBtn = document.getElementById("mobile-btn-overdrive");
+  if (mobileOverdriveBtn) {
+    mobileOverdriveBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      triggerOverdrivePulse();
+    });
+  }
+
+  // Mobile collapsible navigation drawer
+  const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+  const mobileDrawer = document.getElementById("mobile-drawer");
+
+  function setMobileDrawerOpen(open) {
+    if (!mobileMenuBtn || !mobileDrawer) return;
+    mobileMenuBtn.classList.toggle("is-open", open);
+    mobileMenuBtn.setAttribute("aria-expanded", String(open));
+    mobileDrawer.hidden = !open;
+  }
+
+  if (mobileMenuBtn && mobileDrawer) {
+    mobileMenuBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setMobileDrawerOpen(mobileDrawer.hidden);
+    });
+
+    mobileDrawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMobileDrawerOpen(false));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!mobileDrawer.hidden && !e.target.closest(".hud-nav")) {
+        setMobileDrawerOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !mobileDrawer.hidden) {
+        setMobileDrawerOpen(false);
+      }
     });
   }
 
@@ -473,9 +665,13 @@
   if (heroTitle) {
     const original = heroTitle.dataset.text || "A8-ZAURION";
     const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*";
-    heroTitle.addEventListener("mouseenter", () => {
+    let scrambleTimer = null;
+
+    function playTitleScramble() {
+      if (device.reducedMotion) return;
+      clearInterval(scrambleTimer);
       let frame = 0;
-      const timer = setInterval(() => {
+      scrambleTimer = setInterval(() => {
         heroTitle.textContent = original
           .split("")
           .map((ch, idx) => (idx < frame ? original[idx] : glyphs[Math.floor(Math.random() * glyphs.length)]))
@@ -483,14 +679,27 @@
         frame += 0.55;
         if (frame >= original.length) {
           heroTitle.textContent = original;
-          clearInterval(timer);
+          clearInterval(scrambleTimer);
         }
       }, 28);
+    }
+
+    heroTitle.addEventListener("mouseenter", () => {
+      if (!device.isTouch) playTitleScramble();
+    });
+
+    heroTitle.addEventListener("click", (e) => {
+      playTitleScramble();
+      if (device.isTouch) {
+        const rect = heroTitle.getBoundingClientRect();
+        triggerShockwave(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, 1.15);
+        e.stopPropagation();
+      }
     });
   }
 
   // =========================================================================
-  // 4. 3D TILT + RADIAL GLARE ON CARDS
+  // 4. 3D TILT + RADIAL GLARE ON CARDS (DESKTOP MOUSE ONLY)
   // =========================================================================
   function bindTiltCards(root = document) {
     root.querySelectorAll(".tilt-card").forEach((card) => {
@@ -498,6 +707,7 @@
       card.dataset.tiltBound = "1";
 
       card.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse" || device.isTouch || device.reducedMotion) return;
         const rect = card.getBoundingClientRect();
         const px = (e.clientX - rect.left) / rect.width;
         const py = (e.clientY - rect.top) / rect.height;
@@ -508,7 +718,8 @@
         card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
       });
 
-      card.addEventListener("pointerleave", () => {
+      card.addEventListener("pointerleave", (e) => {
+        if (e.pointerType !== "mouse") return;
         card.style.transform = "perspective(950px) rotateX(0deg) rotateY(0deg) translateY(0px)";
       });
     });

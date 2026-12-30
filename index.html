@@ -2,7 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050711" />
   <title>A8-ZAURION // AI 全栈开发师 · CYBERDECK 2077</title>
   <meta name="description" content="A8-Zaurion (左总) — AI 全栈开发师 · 「拼豆拾趣」微信小程序与全链路 AI 股票量化系统作者。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='12,4 52,4 60,12 60,52 52,60 12,60 4,52 4,12' fill='%23050711' stroke='%2300F0FF' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-weight='900' font-size='26' fill='%23FCEE0A'%3EA8%3C/text%3E%3C/svg%3E" />
@@ -49,6 +50,35 @@
         <button class="mode-btn" data-mode="vortex" title="粒子绕鼠标旋转漩涡">漩涡</button>
         <button class="mode-btn overdrive-btn" id="btn-overdrive" title="触发全屏赛博脉冲">⚡ 脉冲</button>
       </div>
+
+      <div class="mobile-nav-actions">
+        <button type="button" class="mobile-pulse-btn" id="mobile-btn-overdrive" aria-label="触发全屏赛博脉冲">⚡ 脉冲</button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="展开导航菜单">
+          <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="menu-text">MENU</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="mobile-drawer-inner">
+        <nav class="mobile-drawer-links" aria-label="移动端导航">
+          <a href="#flagship"><span>01</span> FLAGSHIP · 双旗舰代表作</a>
+          <a href="#terminal"><span>02</span> TERMINAL · 交互档案终端</a>
+          <a href="#arsenal"><span>03</span> ARSENAL · 全栈武器库</a>
+          <a href="#projects"><span>04</span> REPOS · 自动同步开源库</a>
+          <a href="#contact"><span>05</span> CONTACT · 商务与技术联络</a>
+          <a href="https://github.com/A8-Zaurion" target="_blank" rel="noopener" class="nav-gh"><span>GH</span> GITHUB 主页 ↗</a>
+        </nav>
+        <div class="mobile-drawer-fx" role="group" aria-label="移动端背景互动模式">
+          <span class="mode-label">背景场模式</span>
+          <div class="mobile-fx-btns">
+            <button type="button" class="mode-btn active" data-mode="attract">引力</button>
+            <button type="button" class="mode-btn" data-mode="repulse">斥力</button>
+            <button type="button" class="mode-btn" data-mode="vortex">漩涡</button>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -93,7 +123,8 @@
       </div>
 
       <p class="interaction-hint">
-        移动鼠标拖出霓虹光刃并牵引背景神经网络 · <strong>任意位置点击</strong>引爆赛博 EMP 冲击波 · 悬停卡片体验 3D 全息倾斜
+        <span class="hint-desktop">移动鼠标拖出霓虹光刃并牵引背景神经网络 · <strong>任意位置点击</strong>引爆赛博 EMP 冲击波 · 悬停卡片体验 3D 全息倾斜</span>
+        <span class="hint-mobile">已自动适配移动端 · <strong>轻点空白处</strong>释放赛博脉冲 · 点击 <strong>A8-ZAURION</strong> 标题或右上角 <strong>MENU</strong> 探索更多</span>
       </p>
 
       <!-- Live Telemetry KPI Strip (Auto-synced from data/repos.json) -->
@@ -274,7 +305,7 @@
         <div class="term-output" id="term-output"></div>
 
         <form class="term-input-row" id="term-form" autocomplete="off">
-          <span class="prompt">zaurion@nightcity:~$</span>
+          <span class="prompt"><span class="prompt-full">zaurion@nightcity:</span><span class="prompt-short">~$</span></span>
           <input id="term-input" type="text" placeholder="输入 whoami / flagship / skills / projects / contact / shockwave 后回车..." aria-label="终端命令输入" />
         </form>
       </div>
