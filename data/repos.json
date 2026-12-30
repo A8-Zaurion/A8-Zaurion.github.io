@@ -1,8 +1,8 @@
 {
-  "synced_at": "2026-12-29 09:33 UTC",
+  "synced_at": "2026-12-30 09:19 UTC",
   "stats": {
-    "public_repos": 22,
-    "annual_commits": 142,
+    "public_repos": 24,
+    "annual_commits": 146,
     "total_stars": 24
   },
   "repos": [
@@ -101,10 +101,10 @@
         "拼豆拾趣",
         "SEO/GEO"
       ],
-      "language": "Python",
+      "language": "VBScript",
       "stars": 1,
       "forks": 0,
-      "updated": "2026-12-25",
+      "updated": "2026-12-30",
       "url": "https://github.com/A8-Zaurion/pindou-seo-geo-promotion"
     },
     {
@@ -317,6 +317,36 @@
       "forks": 0,
       "updated": "2026-12-25",
       "url": "https://github.com/A8-Zaurion/jipin-sanguozhi-control"
+    },
+    {
+      "slug": "my-dorm",
+      "title": "my-dorm",
+      "desc": "我的寝室My dorm（室友小人版） · Blender 寝室模型与手机横竖屏 3D 浏览器游戏",
+      "category": "creative",
+      "featured": false,
+      "tags": [
+        "HTML"
+      ],
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2026-12-30",
+      "url": "https://github.com/A8-Zaurion/my-dorm"
+    },
+    {
+      "slug": "dingtalk-auto-checkin",
+      "title": "dingtalk-auto-checkin",
+      "desc": "Android 定时极速打卡辅助工具（纯原生 Java、亮屏退回弹窗、息屏自动关屏）",
+      "category": "ai",
+      "featured": false,
+      "tags": [
+        "Java"
+      ],
+      "language": "Java",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2026-12-30",
+      "url": "https://github.com/A8-Zaurion/dingtalk-auto-checkin"
     }
   ]
 }
