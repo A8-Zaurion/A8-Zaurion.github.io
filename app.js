@@ -626,7 +626,7 @@
   // =========================================================================
   const typingTarget = document.getElementById("typing-text");
   const phrases = [
-    "「拼豆拾趣」微信小程序 × AI 股票量化系统作者",
+    "杭州晟淞科技 · 「拼豆拾趣」× AI 股票量化系统作者",
     "Architecting AI Agents & Quant Engines",
     "Building Computer Use & MCP Toolchains",
     "18 y/o AI Full-Stack Builder // Night City Mode",
@@ -744,15 +744,22 @@
   const COMMANDS = {
     whoami() {
       printLine('<span class="term-key">OPERATOR</span> :: <span class="term-hl">A8-Zaurion · 左总</span>');
+      printLine('<span class="term-key">COMPANY </span> :: <span class="term-val">杭州晟淞科技有限公司 (https://shengsongkeji.cn)</span>');
       printLine('<span class="term-key">CLASS   </span> :: <span class="term-val">AI 全栈开发师 / AI Full-Stack Architect</span>');
       printLine('<span class="term-key">FLAGSHIP</span> :: <span class="term-hl">「拼豆拾趣」微信小程序 × 全链路 AI 股票量化系统</span>');
-      printLine('<span class="term-key">ORIGIN  </span> :: <span class="term-val">"a little boy, just 18 year old."</span>');
+    },
+    company() {
+      printLine('<span class="term-hl">杭州晟淞科技有限公司</span> (HANGZHOU SHENGSONG TECHNOLOGY CO., LTD.)');
+      printLine('<span class="term-key">公司官网</span> :: <span class="term-pink">https://shengsongkeji.cn</span>');
+      printLine('<span class="term-key">核心方向</span> :: <span class="term-val">AI 全栈消费级应用 · 微信小程序 · 智能金融量化工具</span>');
+      printLine('<span class="term-key">双代表作</span> :: <span class="term-val">「拼豆拾趣」微信小程序 × 全链路 AI 股票量化系统</span>');
+      printLine('<span class="term-key">ICP 备案</span> :: <span class="term-val">浙ICP备2026107140号-1</span>');
     },
     flagship() {
       printLine('<span class="term-hl">双旗舰软件代表作 // DUAL FLAGSHIP</span>');
       printLine('<span class="term-key">旗舰 01 </span> :: <span class="term-val">「拼豆拾趣」微信小程序（图片转图纸 / 豆格编辑 / 分享短链 / 实景投影）</span>');
       printLine('<span class="term-key">旗舰 02 </span> :: <span class="term-val">全链路 AI 股票量化系统（52源消息面AI初筛 / StockDB五端引擎 / ETF网格 / 黄金套利）</span>');
-      printLine('<span class="term-key">官网入口</span> :: <span class="term-pink">https://zaurion.shengsongkeji.cn</span>');
+      printLine('<span class="term-key">公司官网</span> :: <span class="term-pink">https://shengsongkeji.cn</span>');
     },
     skills() {
       printLine('<span class="term-hl">[ AI &amp; AGENTS ]</span>  LLM Agents · MCP Protocol · Computer Use · OpenCV · Prompt');
@@ -778,7 +785,7 @@
       setTimeout(() => triggerShockwave(W * 0.7, H * 0.62, 1.3), 300);
     },
     help() {
-      printLine('<span class="term-key">可用命令:</span> whoami · flagship · skills · projects · contact · shockwave · clear');
+      printLine('<span class="term-key">可用命令:</span> whoami · company · flagship · skills · projects · contact · shockwave · clear');
     },
     clear() {
       if (termOut) termOut.innerHTML = "";
@@ -813,7 +820,7 @@
     });
   }
 
-  printLine('<span class="term-hl">[BOOT]</span> CYBERDECK OS v2.077 · A8-ZAURION 节点已上线');
+  printLine('<span class="term-hl">[BOOT]</span> CYBERDECK OS v2.077 · 杭州晟淞科技 × A8-ZAURION 节点已上线');
   runCommand("whoami");
 
   // =========================================================================
